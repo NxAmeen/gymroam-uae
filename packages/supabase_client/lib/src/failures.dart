@@ -7,6 +7,10 @@ AppFailure toFailure(Object error) => switch (error) {
   AuthException() => AppFailure(FailureKind.auth, error.message),
   PostgrestException() => AppFailure(FailureKind.validation, error.message),
   StorageException() => AppFailure(FailureKind.validation, error.message),
+  FunctionException() => AppFailure(
+    error.status >= 500 ? FailureKind.unknown : FailureKind.validation,
+    '$error',
+  ),
   _ => AppFailure(
     // http.ClientException and SocketException, without depending on dart:io.
     '$error'.contains('ClientException') || '$error'.contains('SocketException')

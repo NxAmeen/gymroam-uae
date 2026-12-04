@@ -35,6 +35,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:db
+      - run: npx deno check --node-modules-dir=none supabase/functions/search_gyms/index.ts
       # Prove the migrations and seed also apply on a real Supabase stack.
       - run: npx supabase start
       - run: npx supabase db reset

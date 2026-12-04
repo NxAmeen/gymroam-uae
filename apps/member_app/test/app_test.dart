@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:member_app/app.dart';
 
+import 'package:member_app/features/discovery/presentation/providers.dart';
+
 import 'fakes.dart';
 
 const user = AuthUser(id: 'u1', phoneVerified: true);
@@ -24,6 +26,7 @@ Future<ProviderContainer> start(
     overrides: [
       authRepositoryProvider.overrideWithValue(auth),
       profileRepositoryProvider.overrideWithValue(profiles),
+      gymRepositoryProvider.overrideWithValue(FakeGyms()),
     ],
   );
   addTearDown(container.dispose);

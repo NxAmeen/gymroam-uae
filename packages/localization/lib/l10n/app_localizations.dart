@@ -422,12 +422,6 @@ abstract class AppLocalizations {
   /// **'Your plan and visits will appear here.'**
   String get homeEmpty;
 
-  /// No description provided for @exploreEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Gym search is coming soon.'**
-  String get exploreEmpty;
-
   /// No description provided for @checkInEmpty.
   ///
   /// In en, this message translates to:
@@ -517,6 +511,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing here yet.'**
   String get portalEmpty;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by city, area or gym'**
+  String get searchHint;
+
+  /// No description provided for @nearMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Near me'**
+  String get nearMe;
+
+  /// No description provided for @openNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get openNow;
+
+  /// No description provided for @womenOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get womenOnly;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clearFilters;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @emirate.
+  ///
+  /// In en, this message translates to:
+  /// **'Emirate'**
+  String get emirate;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Tier'**
+  String get tier;
+
+  /// No description provided for @tierStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get tierStandard;
+
+  /// No description provided for @tierPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get tierPremium;
+
+  /// No description provided for @amenities.
+  ///
+  /// In en, this message translates to:
+  /// **'Amenities'**
+  String get amenities;
+
+  /// No description provided for @abuDhabi.
+  ///
+  /// In en, this message translates to:
+  /// **'Abu Dhabi'**
+  String get abuDhabi;
+
+  /// No description provided for @dubai.
+  ///
+  /// In en, this message translates to:
+  /// **'Dubai'**
+  String get dubai;
+
+  /// No description provided for @sharjah.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharjah'**
+  String get sharjah;
+
+  /// No description provided for @ajman.
+  ///
+  /// In en, this message translates to:
+  /// **'Ajman'**
+  String get ajman;
+
+  /// No description provided for @ummAlQuwain.
+  ///
+  /// In en, this message translates to:
+  /// **'Umm Al Quwain'**
+  String get ummAlQuwain;
+
+  /// No description provided for @rasAlKhaimah.
+  ///
+  /// In en, this message translates to:
+  /// **'Ras Al Khaimah'**
+  String get rasAlKhaimah;
+
+  /// No description provided for @fujairah.
+  ///
+  /// In en, this message translates to:
+  /// **'Fujairah'**
+  String get fujairah;
+
+  /// No description provided for @amenityWeights.
+  ///
+  /// In en, this message translates to:
+  /// **'Weights'**
+  String get amenityWeights;
+
+  /// No description provided for @amenityCardio.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio'**
+  String get amenityCardio;
+
+  /// No description provided for @amenityClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get amenityClasses;
+
+  /// No description provided for @amenityShowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Showers'**
+  String get amenityShowers;
+
+  /// No description provided for @amenityParking.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking'**
+  String get amenityParking;
+
+  /// No description provided for @amenityPool.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool'**
+  String get amenityPool;
+
+  /// No description provided for @amenitySauna.
+  ///
+  /// In en, this message translates to:
+  /// **'Sauna'**
+  String get amenitySauna;
+
+  /// No description provided for @amenityPrayerRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer room'**
+  String get amenityPrayerRoom;
+
+  /// No description provided for @listView.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get listView;
+
+  /// No description provided for @mapView.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapView;
+
+  /// No description provided for @mapNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'The map is not set up yet. Use the list.'**
+  String get mapNotConfigured;
+
+  /// No description provided for @noGymsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No gyms match your search.'**
+  String get noGymsMatch;
+
+  /// No description provided for @noGymsNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'No gyms within range.'**
+  String get noGymsNearby;
+
+  /// No description provided for @widerRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a wider area'**
+  String get widerRadius;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off. Search by city or area instead.'**
+  String get locationDenied;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get closed;
+
+  /// No description provided for @distanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String distanceKm(String km);
+
+  /// No description provided for @oneVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'1 visit'**
+  String get oneVisit;
+
+  /// No description provided for @twoVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'2 visits'**
+  String get twoVisits;
+
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get hours;
+
+  /// No description provided for @allDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open 24 hours'**
+  String get allDay;
+
+  /// No description provided for @rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get rules;
+
+  /// No description provided for @ruleWomenGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Women only'**
+  String get ruleWomenGym;
+
+  /// No description provided for @ruleWomen.
+  ///
+  /// In en, this message translates to:
+  /// **'Women-only hours'**
+  String get ruleWomen;
+
+  /// No description provided for @ruleMen.
+  ///
+  /// In en, this message translates to:
+  /// **'Men-only hours'**
+  String get ruleMen;
+
+  /// No description provided for @ruleBlackout.
+  ///
+  /// In en, this message translates to:
+  /// **'No pass visits'**
+  String get ruleBlackout;
+
+  /// No description provided for @ruleCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited places each hour'**
+  String get ruleCapacity;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get everyDay;
+
+  /// No description provided for @directions.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get directions;
+
+  /// No description provided for @saveGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Save gym'**
+  String get saveGym;
+
+  /// No description provided for @removeGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get removeGym;
+
+  /// No description provided for @gyms.
+  ///
+  /// In en, this message translates to:
+  /// **'Gyms'**
+  String get gyms;
+
+  /// No description provided for @addGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Add gym'**
+  String get addGym;
+
+  /// No description provided for @editGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit gym'**
+  String get editGym;
+
+  /// No description provided for @nameEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (English)'**
+  String get nameEn;
+
+  /// No description provided for @nameAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (Arabic)'**
+  String get nameAr;
+
+  /// No description provided for @city.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get city;
+
+  /// No description provided for @area.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get area;
+
+  /// No description provided for @latitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get latitude;
+
+  /// No description provided for @longitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get longitude;
+
+  /// No description provided for @payoutAed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout per visit (AED)'**
+  String get payoutAed;
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get invalidNumber;
+
+  /// No description provided for @outsideUae.
+  ///
+  /// In en, this message translates to:
+  /// **'The location is outside the UAE'**
+  String get outsideUae;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending approval'**
+  String get statusPending;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @statusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get statusSuspended;
+
+  /// No description provided for @approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approve;
+
+  /// No description provided for @suspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend'**
+  String get suspend;
+
+  /// No description provided for @opensAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens (HH:MM)'**
+  String get opensAt;
+
+  /// No description provided for @closesAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes (HH:MM)'**
+  String get closesAt;
+
+  /// No description provided for @hoursNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to every day. Leave empty to keep the current hours.'**
+  String get hoursNote;
+
+  /// No description provided for @invalidTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Use HH:MM'**
+  String get invalidTime;
+
+  /// No description provided for @noGymsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No gyms yet.'**
+  String get noGymsYet;
 }
 
 class _AppLocalizationsDelegate

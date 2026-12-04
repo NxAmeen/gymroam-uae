@@ -47,6 +47,13 @@ then `npm run seed:dev-users`. Local test phone: +971500000001, code 123456.
 An Android emulator reaches your computer at `10.0.2.2`, not `127.0.0.1`; local
 `http` also needs cleartext traffic allowed in a debug build.
 
+## Maps
+
+Without a key the gym list works and the map says it is not set up. To turn it
+on, set the `MAPS_API_KEY` environment variable for the native build (on iOS,
+add it as a build setting) and pass `--dart-define=MAPS_ENABLED=true`. Restrict
+the key to the app's package name and bundle ID.
+
 ## After changing models or strings
 
 ```

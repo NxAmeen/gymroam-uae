@@ -176,9 +176,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeEmpty => 'Your plan and visits will appear here.';
 
   @override
-  String get exploreEmpty => 'Gym search is coming soon.';
-
-  @override
   String get checkInEmpty => 'You need a plan to check in.';
 
   @override
@@ -222,4 +219,230 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get portalEmpty => 'Nothing here yet.';
+
+  @override
+  String get searchHint => 'Search by city, area or gym';
+
+  @override
+  String get nearMe => 'Near me';
+
+  @override
+  String get openNow => 'Open now';
+
+  @override
+  String get womenOnly => 'Women';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get emirate => 'Emirate';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get tier => 'Tier';
+
+  @override
+  String get tierStandard => 'Standard';
+
+  @override
+  String get tierPremium => 'Premium';
+
+  @override
+  String get amenities => 'Amenities';
+
+  @override
+  String get abuDhabi => 'Abu Dhabi';
+
+  @override
+  String get dubai => 'Dubai';
+
+  @override
+  String get sharjah => 'Sharjah';
+
+  @override
+  String get ajman => 'Ajman';
+
+  @override
+  String get ummAlQuwain => 'Umm Al Quwain';
+
+  @override
+  String get rasAlKhaimah => 'Ras Al Khaimah';
+
+  @override
+  String get fujairah => 'Fujairah';
+
+  @override
+  String get amenityWeights => 'Weights';
+
+  @override
+  String get amenityCardio => 'Cardio';
+
+  @override
+  String get amenityClasses => 'Classes';
+
+  @override
+  String get amenityShowers => 'Showers';
+
+  @override
+  String get amenityParking => 'Parking';
+
+  @override
+  String get amenityPool => 'Pool';
+
+  @override
+  String get amenitySauna => 'Sauna';
+
+  @override
+  String get amenityPrayerRoom => 'Prayer room';
+
+  @override
+  String get listView => 'List';
+
+  @override
+  String get mapView => 'Map';
+
+  @override
+  String get mapNotConfigured => 'The map is not set up yet. Use the list.';
+
+  @override
+  String get noGymsMatch => 'No gyms match your search.';
+
+  @override
+  String get noGymsNearby => 'No gyms within range.';
+
+  @override
+  String get widerRadius => 'Search a wider area';
+
+  @override
+  String get locationDenied =>
+      'Location is off. Search by city or area instead.';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get closed => 'Closed';
+
+  @override
+  String distanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get oneVisit => '1 visit';
+
+  @override
+  String get twoVisits => '2 visits';
+
+  @override
+  String get hours => 'Opening hours';
+
+  @override
+  String get allDay => 'Open 24 hours';
+
+  @override
+  String get rules => 'Rules';
+
+  @override
+  String get ruleWomenGym => 'Women only';
+
+  @override
+  String get ruleWomen => 'Women-only hours';
+
+  @override
+  String get ruleMen => 'Men-only hours';
+
+  @override
+  String get ruleBlackout => 'No pass visits';
+
+  @override
+  String get ruleCapacity => 'Limited places each hour';
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String get saveGym => 'Save gym';
+
+  @override
+  String get removeGym => 'Remove from saved';
+
+  @override
+  String get gyms => 'Gyms';
+
+  @override
+  String get addGym => 'Add gym';
+
+  @override
+  String get editGym => 'Edit gym';
+
+  @override
+  String get nameEn => 'Name (English)';
+
+  @override
+  String get nameAr => 'Name (Arabic)';
+
+  @override
+  String get city => 'City';
+
+  @override
+  String get area => 'Area';
+
+  @override
+  String get latitude => 'Latitude';
+
+  @override
+  String get longitude => 'Longitude';
+
+  @override
+  String get payoutAed => 'Payout per visit (AED)';
+
+  @override
+  String get invalidNumber => 'Enter a valid number';
+
+  @override
+  String get outsideUae => 'The location is outside the UAE';
+
+  @override
+  String get statusPending => 'Pending approval';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusSuspended => 'Suspended';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get suspend => 'Suspend';
+
+  @override
+  String get opensAt => 'Opens (HH:MM)';
+
+  @override
+  String get closesAt => 'Closes (HH:MM)';
+
+  @override
+  String get hoursNote =>
+      'Applies to every day. Leave empty to keep the current hours.';
+
+  @override
+  String get invalidTime => 'Use HH:MM';
+
+  @override
+  String get noGymsYet => 'No gyms yet.';
 }

@@ -175,9 +175,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeEmpty => 'ستظهر خطتك وزياراتك هنا.';
 
   @override
-  String get exploreEmpty => 'البحث عن الصالات قادم قريبًا.';
-
-  @override
   String get checkInEmpty => 'تحتاج إلى خطة لتسجيل الدخول.';
 
   @override
@@ -221,4 +218,229 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get portalEmpty => 'لا يوجد شيء هنا بعد.';
+
+  @override
+  String get searchHint => 'ابحث بالمدينة أو المنطقة أو اسم الصالة';
+
+  @override
+  String get nearMe => 'بالقرب مني';
+
+  @override
+  String get openNow => 'مفتوح الآن';
+
+  @override
+  String get womenOnly => 'للسيدات';
+
+  @override
+  String get filters => 'عوامل التصفية';
+
+  @override
+  String get clearFilters => 'مسح التصفية';
+
+  @override
+  String get apply => 'تطبيق';
+
+  @override
+  String get emirate => 'الإمارة';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get tier => 'الفئة';
+
+  @override
+  String get tierStandard => 'عادية';
+
+  @override
+  String get tierPremium => 'مميزة';
+
+  @override
+  String get amenities => 'المرافق';
+
+  @override
+  String get abuDhabi => 'أبوظبي';
+
+  @override
+  String get dubai => 'دبي';
+
+  @override
+  String get sharjah => 'الشارقة';
+
+  @override
+  String get ajman => 'عجمان';
+
+  @override
+  String get ummAlQuwain => 'أم القيوين';
+
+  @override
+  String get rasAlKhaimah => 'رأس الخيمة';
+
+  @override
+  String get fujairah => 'الفجيرة';
+
+  @override
+  String get amenityWeights => 'أوزان';
+
+  @override
+  String get amenityCardio => 'أجهزة القلب';
+
+  @override
+  String get amenityClasses => 'حصص جماعية';
+
+  @override
+  String get amenityShowers => 'دشات';
+
+  @override
+  String get amenityParking => 'مواقف سيارات';
+
+  @override
+  String get amenityPool => 'مسبح';
+
+  @override
+  String get amenitySauna => 'ساونا';
+
+  @override
+  String get amenityPrayerRoom => 'مصلى';
+
+  @override
+  String get listView => 'قائمة';
+
+  @override
+  String get mapView => 'خريطة';
+
+  @override
+  String get mapNotConfigured => 'لم يتم إعداد الخريطة بعد. استخدم القائمة.';
+
+  @override
+  String get noGymsMatch => 'لا توجد صالات تطابق بحثك.';
+
+  @override
+  String get noGymsNearby => 'لا توجد صالات ضمن النطاق.';
+
+  @override
+  String get widerRadius => 'ابحث في نطاق أوسع';
+
+  @override
+  String get locationDenied => 'الموقع غير مفعّل. ابحث بالمدينة أو المنطقة.';
+
+  @override
+  String get open => 'مفتوح';
+
+  @override
+  String get closed => 'مغلق';
+
+  @override
+  String distanceKm(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get oneVisit => 'زيارة واحدة';
+
+  @override
+  String get twoVisits => 'زيارتان';
+
+  @override
+  String get hours => 'ساعات العمل';
+
+  @override
+  String get allDay => 'مفتوح 24 ساعة';
+
+  @override
+  String get rules => 'القواعد';
+
+  @override
+  String get ruleWomenGym => 'للسيدات فقط';
+
+  @override
+  String get ruleWomen => 'ساعات للسيدات فقط';
+
+  @override
+  String get ruleMen => 'ساعات للرجال فقط';
+
+  @override
+  String get ruleBlackout => 'لا تُقبل زيارات الاشتراك';
+
+  @override
+  String get ruleCapacity => 'أماكن محدودة كل ساعة';
+
+  @override
+  String get everyDay => 'كل يوم';
+
+  @override
+  String get directions => 'الاتجاهات';
+
+  @override
+  String get saveGym => 'حفظ الصالة';
+
+  @override
+  String get removeGym => 'إزالة من المحفوظات';
+
+  @override
+  String get gyms => 'الصالات';
+
+  @override
+  String get addGym => 'إضافة صالة';
+
+  @override
+  String get editGym => 'تعديل الصالة';
+
+  @override
+  String get nameEn => 'الاسم (بالإنجليزية)';
+
+  @override
+  String get nameAr => 'الاسم (بالعربية)';
+
+  @override
+  String get city => 'المدينة';
+
+  @override
+  String get area => 'المنطقة';
+
+  @override
+  String get latitude => 'خط العرض';
+
+  @override
+  String get longitude => 'خط الطول';
+
+  @override
+  String get payoutAed => 'المبلغ لكل زيارة (درهم)';
+
+  @override
+  String get invalidNumber => 'أدخل رقمًا صحيحًا';
+
+  @override
+  String get outsideUae => 'الموقع خارج دولة الإمارات';
+
+  @override
+  String get statusPending => 'بانتظار الموافقة';
+
+  @override
+  String get statusActive => 'نشطة';
+
+  @override
+  String get statusSuspended => 'موقوفة';
+
+  @override
+  String get approve => 'موافقة';
+
+  @override
+  String get suspend => 'إيقاف';
+
+  @override
+  String get opensAt => 'يفتح (س:د)';
+
+  @override
+  String get closesAt => 'يغلق (س:د)';
+
+  @override
+  String get hoursNote =>
+      'تُطبّق على كل الأيام. اتركها فارغة للإبقاء على الساعات الحالية.';
+
+  @override
+  String get invalidTime => 'استخدم الصيغة س:د';
+
+  @override
+  String get noGymsYet => 'لا توجد صالات بعد.';
 }

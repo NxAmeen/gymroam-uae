@@ -1,9 +1,11 @@
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:localization/localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_client/supabase_client.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import 'providers.dart';
 
@@ -38,6 +40,7 @@ Future<void> runGymRoamApp({
   required Widget app,
   required String redirectUrl,
   AppConfig? config,
+  List<Override> Function(SupabaseClient client)? overrides,
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
   final resolved = config ?? AppConfig.fromEnvironment();
@@ -51,6 +54,7 @@ Future<void> runGymRoamApp({
       // Errors are shown with a retry button instead of retrying silently.
       retry: (_, _) => null,
       overrides: [
+        ...?overrides?.call(client),
         authRepositoryProvider.overrideWithValue(
           SupabaseAuthRepository(client, redirectUrl: redirectUrl),
         ),

@@ -7,6 +7,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'features/auth/domain/redirect.dart';
 import 'features/auth/presentation/splash_screen.dart';
+import 'features/discovery/presentation/explore_screen.dart';
+import 'features/discovery/presentation/gym_detail_screen.dart';
+import 'features/discovery/presentation/saved_screen.dart';
 import 'features/profile/presentation/profile_form.dart';
 import 'features/profile/presentation/profile_tab.dart';
 import 'features/profile/presentation/waiver_screen.dart';
@@ -63,13 +66,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const ProfileSetupScreen(),
       ),
       GoRoute(path: '/waiver', builder: (_, _) => const WaiverScreen()),
+      GoRoute(
+        path: '/gym/:id',
+        builder: (_, state) => GymDetailScreen(id: state.pathParameters['id']!),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => MemberShell(shell: shell),
         branches: [
           placeholder('/home', (l) => l.tabHome, (l) => l.homeEmpty),
-          placeholder('/explore', (l) => l.tabExplore, (l) => l.exploreEmpty),
+          branch('/explore', (_) => const ExploreScreen()),
           placeholder('/check-in', (l) => l.tabCheckIn, (l) => l.checkInEmpty),
-          placeholder('/trips', (l) => l.tabTrips, (l) => l.tripsEmpty),
+          branch('/trips', (_) => const SavedScreen()),
           branch('/profile', (_) => const ProfileTab()),
         ],
       ),

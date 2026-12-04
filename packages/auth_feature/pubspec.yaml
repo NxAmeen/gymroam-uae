@@ -19,6 +19,7 @@ dependencies:
     path: ../../packages/localization
   supabase_client:
     path: ../../packages/supabase_client
+  supabase_flutter: ^2.18.3
 dev_dependencies:
   flutter_test:
     sdk: flutter

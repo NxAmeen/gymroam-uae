@@ -71,3 +71,46 @@ class FakeProfiles implements ProfileRepository {
   @override
   Future<void> acceptConsents() async => consented = true;
 }
+
+class FakeGyms implements GymRepository {
+  static const falcon = Gym(
+    id: 'g1',
+    nameEn: 'Falcon Fitness',
+    nameAr: 'فالكون للياقة',
+    emirate: Emirate.dubai,
+    city: 'Dubai',
+    area: 'Deira',
+    lat: 25.2,
+    lng: 55.3,
+    openNow: true,
+    amenities: ['pool'],
+  );
+
+  List<Gym> gyms = [falcon];
+  AppFailure? fail;
+  final searches = <GymFilter>[];
+  final saved = <String>{};
+
+  @override
+  Future<List<Gym>> search(GymFilter filter) async {
+    searches.add(filter);
+    if (fail != null) throw fail!;
+    return gyms;
+  }
+
+  @override
+  Future<GymDetail> detail(String id) async => const GymDetail(
+    gym: falcon,
+    hours: [GymHours(weekday: 1, opens: '06:00:00', closes: '23:00:00')],
+    rules: [GymRule(kind: 'women_only', starts: '10:00', ends: '12:00')],
+  );
+
+  @override
+  Future<Set<String>> favouriteIds() async => {...saved};
+  @override
+  Future<List<Gym>> favourites() async =>
+      gyms.where((g) => saved.contains(g.id)).toList();
+  @override
+  Future<void> setFavourite(String id, bool on) async =>
+      on ? saved.add(id) : saved.remove(id);
+}
