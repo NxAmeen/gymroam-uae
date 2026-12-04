@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed apps packages
+      - run: flutter analyze
+      - name: Test every package
+        run: |
+          for dir in packages/* apps/*; do
+            if [ -d "$dir/test" ]; then (cd "$dir" && flutter test) || exit 1; fi
+          done
+      - run: flutter build web
+        working-directory: apps/web_portal
+
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:db
+      # Prove the migrations and seed also apply on a real Supabase stack.
+      - run: npx supabase start
+      - run: npx supabase db reset
+      - run: |
+          eval "$(npx supabase status -o env)"
+          SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" DEV_PASSWORD="ci-$GITHUB_RUN_ID-pw" npm run seed:dev-users

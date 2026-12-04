@@ -1,0 +1,16 @@
+{
+  "name": "gymroam-db-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:db": "vitest run --dir supabase/tests",
+    "seed:dev-users": "node supabase/seed_dev_users.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-postgis": "^0.3.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "supabase": "^3.5.0",
+    "vitest": "^5.1.2"
+  }
+}

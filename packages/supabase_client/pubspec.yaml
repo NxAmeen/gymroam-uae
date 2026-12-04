@@ -1,0 +1,19 @@
+name: supabase_client
+publish_to: 'none'
+version: 0.0.1
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+  flutter:
+    sdk: flutter
+  core:
+    path: ../../packages/core
+  domain_models:
+    path: ../../packages/domain_models
+  supabase_flutter: ^2.18.3
+  flutter_secure_storage: ^11.2.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+

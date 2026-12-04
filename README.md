@@ -1,0 +1,61 @@
+# GymRoam UAE (working name)
+
+| Path | What it is |
+|---|---|
+| `apps/member_app` | Member app (iOS, Android) |
+| `apps/gym_scanner` | Reception app |
+| `apps/web_portal` | Admin, gym manager and company web portal |
+| `packages/` | Shared code |
+| `supabase/` | Migrations, seed, database tests |
+| `docs/superpowers/` | Phase 1 plan and build plans |
+
+## Needs
+
+Flutter 3.50.1, Node 24+. A local backend needs Docker. Android builds need the
+Android SDK; iOS builds need a Mac.
+
+## Test
+
+```
+flutter pub get
+flutter analyze
+npm ci
+npm run test:db
+```
+
+Run `flutter test` inside each folder under `packages/` and `apps/` that has `test/`.
+
+Database tests run on PGlite with PostGIS and a stand-in for Supabase's `auth`
+and `storage` schemas. CI also applies the migrations to a real Supabase stack.
+
+## Run (needs Docker)
+
+```
+npx supabase start
+npx supabase db reset
+```
+
+Copy `.env.example` to `.env` and fill in the URL and publishable key printed by
+`npx supabase status`. Then, from an app folder:
+
+```
+flutter run --dart-define-from-file=../../.env
+```
+
+Test users for each role: set `SUPABASE_SERVICE_ROLE_KEY` and `DEV_PASSWORD`,
+then `npm run seed:dev-users`. Local test phone: +971500000001, code 123456.
+An Android emulator reaches your computer at `10.0.2.2`, not `127.0.0.1`; local
+`http` also needs cleartext traffic allowed in a debug build.
+
+## After changing models or strings
+
+```
+cd packages/domain_models && dart run build_runner build
+cd packages/localization && flutter gen-l10n
+```
+
+## Not set up yet
+
+- Google and Apple sign-in need client IDs and secrets in the Supabase project.
+- SMS delivery needs a provider.
+- Terms, privacy and waiver texts are placeholders for a lawyer to replace.

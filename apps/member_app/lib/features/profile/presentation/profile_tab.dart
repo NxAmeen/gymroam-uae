@@ -1,0 +1,67 @@
+import 'package:auth_feature/auth_feature.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:localization/localization.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'profile_form.dart';
+
+class ProfileTab extends ConsumerWidget {
+  const ProfileTab({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final themes = {
+      ThemeMode.system: l.themeSystem,
+      ThemeMode.light: l.themeLight,
+      ThemeMode.dark: l.themeDark,
+    };
+    return Scaffold(
+      appBar: AppBar(title: Text(l.tabProfile)),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 80),
+        children: [
+          ListTile(
+            leading: const Icon(Icons.badge_outlined),
+            title: Text(l.profileSetupTitle),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ProfileSetupScreen(),
+              ),
+            ),
+          ),
+          ListTile(
+            title: Text(l.language),
+            trailing: SegmentedButton<String>(
+              // Each language is named in its own script.
+              segments: const [
+                ButtonSegment(value: 'en', label: Text('English')),
+                ButtonSegment(value: 'ar', label: Text('العربية')),
+              ],
+              selected: {Localizations.localeOf(context).languageCode},
+              onSelectionChanged: (set) =>
+                  ref.read(localeProvider.notifier).set(Locale(set.first)),
+            ),
+          ),
+          ListTile(
+            title: Text(l.theme),
+            trailing: DropdownButton<ThemeMode>(
+              value: ref.watch(themeModeProvider),
+              items: [
+                for (final entry in themes.entries)
+                  DropdownMenuItem(value: entry.key, child: Text(entry.value)),
+              ],
+              onChanged: (mode) =>
+                  ref.read(themeModeProvider.notifier).set(mode!),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.logout),
+            title: Text(l.signOut),
+            onTap: () => ref.read(authRepositoryProvider).signOut(),
+          ),
+        ],
+      ),
+    );
+  }
+}

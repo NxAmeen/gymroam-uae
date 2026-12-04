@@ -1,0 +1,16 @@
+name: gymroam_workspace
+publish_to: 'none'
+environment:
+  sdk: ^3.14.0
+workspace:
+  - packages/core
+  - packages/domain_models
+  - packages/design_system
+  - packages/localization
+  - packages/supabase_client
+  - packages/auth_feature
+  - apps/member_app
+  - apps/gym_scanner
+  - apps/web_portal
+dev_dependencies:
+  flutter_lints: ^6.0.0
