@@ -350,5 +350,8 @@
   "deletePermanently": "Delete permanently",
   "errorBadStatus": "The statement is not ready for that step.",
   "errorPeriodOpen": "That month has not finished.",
-  "errorLastAdmin": "The only administrator cannot be deleted."
+  "errorLastAdmin": "The only administrator cannot be deleted.",
+  "lockedFields": "Contact support to change your date of birth or gender.",
+  "correctIdentity": "Correct gender and birth date",
+  "genderCode": "Gender (female or male)"
 }

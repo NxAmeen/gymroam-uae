@@ -115,6 +115,14 @@ class SupabasePortalRepository implements PortalRepository {
       _do(() => _client.rpc('admin_reset_device', params: {'p_user': userId}));
 
   @override
+  Future<void> correctIdentity(String userId, String gender, String dob) => _do(
+    () => _client.rpc(
+      'admin_correct_identity',
+      params: {'p_user': userId, 'p_gender': gender, 'p_dob': dob},
+    ),
+  );
+
+  @override
   Future<void> savePlan(String id, {required int? priceFils, int? visits}) =>
       _do(
         () => _client

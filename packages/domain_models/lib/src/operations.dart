@@ -20,6 +20,7 @@ abstract interface class PortalRepository {
   Future<void> setPayoutStatus(String id, String status);
   Future<void> refund(String paymentId, int amountFils);
   Future<void> resetDevice(String userId);
+  Future<void> correctIdentity(String userId, String gender, String dob);
   Future<void> savePlan(String id, {required int? priceFils, int? visits});
   Future<void> setPlanActive(String id, bool active);
   Future<void> resolveFlag(String id);

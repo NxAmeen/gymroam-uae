@@ -291,5 +291,8 @@
   "deletePermanently": "حذف نهائي",
   "errorBadStatus": "الكشف غير جاهز لهذه الخطوة.",
   "errorPeriodOpen": "لم ينتهِ ذلك الشهر بعد.",
-  "errorLastAdmin": "لا يمكن حذف المسؤول الوحيد."
+  "errorLastAdmin": "لا يمكن حذف المسؤول الوحيد.",
+  "lockedFields": "تواصل مع الدعم لتغيير تاريخ الميلاد أو الجنس.",
+  "correctIdentity": "تصحيح الجنس وتاريخ الميلاد",
+  "genderCode": "الجنس (female أو male)"
 }

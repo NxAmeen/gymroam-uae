@@ -60,7 +60,9 @@ class ProfileTab extends ConsumerWidget {
             ),
             ListTile(
               title: Text(l.theme),
-              trailing: DropdownButton<ThemeMode>(
+              // Below the label: beside it, large text leaves no room.
+              subtitle: DropdownButton<ThemeMode>(
+                isExpanded: true,
                 value: ref.watch(themeModeProvider),
                 items: [
                   for (final entry in themes.entries)

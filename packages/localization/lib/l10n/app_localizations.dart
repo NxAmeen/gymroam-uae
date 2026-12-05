@@ -1849,6 +1849,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The only administrator cannot be deleted.'**
   String get errorLastAdmin;
+
+  /// No description provided for @lockedFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support to change your date of birth or gender.'**
+  String get lockedFields;
+
+  /// No description provided for @correctIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct gender and birth date'**
+  String get correctIdentity;
+
+  /// No description provided for @genderCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender (female or male)'**
+  String get genderCode;
 }
 
 class _AppLocalizationsDelegate

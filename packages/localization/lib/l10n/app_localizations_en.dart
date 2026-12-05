@@ -916,4 +916,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorLastAdmin => 'The only administrator cannot be deleted.';
+
+  @override
+  String get lockedFields =>
+      'Contact support to change your date of birth or gender.';
+
+  @override
+  String get correctIdentity => 'Correct gender and birth date';
+
+  @override
+  String get genderCode => 'Gender (female or male)';
 }

@@ -32,6 +32,10 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
   late final _number = TextEditingController(text: _profile.emergencyPhone);
   bool _busy = false;
 
+  // Once saved, only an administrator can change these two.
+  late final bool _dobLocked = _profile.dob != null;
+  late final bool _genderLocked = _profile.gender != null;
+
   @override
   void dispose() {
     _name.dispose();
@@ -130,22 +134,25 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                   errorText: state.errorText,
                 ),
                 child: TextButton(
-                  onPressed: () async {
-                    final picked = await showDatePicker(
-                      context: context,
-                      initialDate: state.value ?? DateTime(1995),
-                      firstDate: DateTime(1920),
-                      lastDate: DateTime.now(),
-                    );
-                    if (picked == null) return;
-                    final dob = DateTime.utc(
-                      picked.year,
-                      picked.month,
-                      picked.day,
-                    );
-                    _profile = _profile.copyWith(dob: dob);
-                    state.didChange(dob);
-                  },
+                  key: const Key('dob'),
+                  onPressed: _dobLocked
+                      ? null
+                      : () async {
+                          final picked = await showDatePicker(
+                            context: context,
+                            initialDate: state.value ?? DateTime(1995),
+                            firstDate: DateTime(1920),
+                            lastDate: DateTime.now(),
+                          );
+                          if (picked == null) return;
+                          final dob = DateTime.utc(
+                            picked.year,
+                            picked.month,
+                            picked.day,
+                          );
+                          _profile = _profile.copyWith(dob: dob);
+                          state.didChange(dob);
+                        },
                   child: Text(
                     state.value == null
                         ? l.selectDate
@@ -170,13 +177,16 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                     ButtonSegment(value: Gender.male, label: Text(l.male)),
                   ],
                   selected: {?state.value},
-                  onSelectionChanged: (set) {
-                    _profile = _profile.copyWith(gender: set.firstOrNull);
-                    state.didChange(set.firstOrNull);
-                  },
+                  onSelectionChanged: _genderLocked
+                      ? null
+                      : (set) {
+                          _profile = _profile.copyWith(gender: set.firstOrNull);
+                          state.didChange(set.firstOrNull);
+                        },
                 ),
               ),
             ),
+            if (_dobLocked || _genderLocked) Text(l.lockedFields),
             field('emergencyName', _contact, l.emergencyName),
             field(
               'emergencyPhone',

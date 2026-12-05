@@ -35,6 +35,12 @@ export async function guarded(run: () => Promise<Reply>): Promise<Reply> {
 export function createCheckout(userId: string, input: Row, deps: Deps): Promise<Reply> {
   return guarded(async () => {
     if (typeof input?.plan_code !== 'string') return fail(400, 'INVALID_INPUT');
+    const [limit] = await deps.rpc('rate_limit_hit', {
+      p_key: `checkout:${userId}`,
+      p_max: 10,
+      p_window_seconds: 600,
+    });
+    if (limit.rate_limit_hit !== true) return fail(429, 'RATE_LIMITED');
     // The price comes from the database; nothing else from the request is used.
     const [payment] = await deps.rpc('create_checkout_payment', {
       p_user: userId,

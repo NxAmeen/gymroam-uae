@@ -97,3 +97,7 @@ sent yet: sending needs a Firebase project.
   `x-cron-secret` header. Approved statements are never recalculated. Paying gyms happens outside the app.
 - Account deletion: `delete_account` erases personal data at once and keeps payment, invoice and visit records.
   A lawyer must confirm what has to be kept and for how long.
+
+## Release
+
+See `docs/deploy.md`, `docs/store-checklist.md` and `docs/security-review.md`.

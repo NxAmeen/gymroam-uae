@@ -25,6 +25,7 @@ String billingError(AppLocalizations l, Object error) {
     'FREEZE_USED': l.errorFreezeUsed,
     'FREEZE_NOT_ALLOWED': l.errorFreezeNotAllowed,
     'NO_ACTIVE_PLAN': l.errorNoActivePlan,
+    'RATE_LIMITED': l.reasonRateLimited,
   };
   for (final entry in known.entries) {
     if (detail.contains(entry.key)) return entry.value;

@@ -911,4 +911,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorLastAdmin => 'لا يمكن حذف المسؤول الوحيد.';
+
+  @override
+  String get lockedFields => 'تواصل مع الدعم لتغيير تاريخ الميلاد أو الجنس.';
+
+  @override
+  String get correctIdentity => 'تصحيح الجنس وتاريخ الميلاد';
+
+  @override
+  String get genderCode => 'الجنس (female أو male)';
 }

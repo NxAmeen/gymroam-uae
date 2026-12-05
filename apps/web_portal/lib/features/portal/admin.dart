@@ -92,6 +92,23 @@ class _AdminState extends ConsumerState<AdminScreen> {
                 await _repository.resetDevice('${m['user_id']}');
                 return true;
               }),
+              RowAction(l.correctIdentity, (context) async {
+                final v = await prompt(context, l.correctIdentity, [
+                  (l.genderCode, ''),
+                  (l.dateField, ''),
+                ]);
+                if (v == null ||
+                    !const ['female', 'male'].contains(v[0]) ||
+                    DateTime.tryParse(v[1]) == null) {
+                  return false;
+                }
+                await _repository.correctIdentity(
+                  '${m['user_id']}',
+                  v[0],
+                  v[1],
+                );
+                return true;
+              }),
             ],
           ),
         ),
