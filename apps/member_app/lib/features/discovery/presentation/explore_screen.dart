@@ -70,71 +70,74 @@ class _ExploreState extends ConsumerState<ExploreScreen> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
-              key: const Key('search'),
-              controller: _search,
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: l.searchHint,
-                prefixIcon: const Icon(Icons.search),
+      body: ResponsiveBody(
+        maxWidth: _map ? double.infinity : 840,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TextField(
+                key: const Key('search'),
+                controller: _search,
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: l.searchHint,
+                  prefixIcon: const Icon(Icons.search),
+                ),
+                onChanged: (text) {
+                  _debounce?.cancel();
+                  _debounce = Timer(
+                    const Duration(milliseconds: 400),
+                    () => _set(_filter.copyWith(query: text)),
+                  );
+                },
               ),
-              onChanged: (text) {
-                _debounce?.cancel();
-                _debounce = Timer(
-                  const Duration(milliseconds: 400),
-                  () => _set(_filter.copyWith(query: text)),
-                );
-              },
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: Wrap(
-              spacing: 8,
-              children: [
-                FilterChip(
-                  label: Text(l.nearMe),
-                  selected: filter.lat != null,
-                  onSelected: _toggleNearMe,
-                ),
-                FilterChip(
-                  label: Text(l.openNow),
-                  selected: filter.openNow,
-                  onSelected: (v) => _set(_filter.copyWith(openNow: v)),
-                ),
-                FilterChip(
-                  label: Text(l.womenOnly),
-                  selected: filter.womenOnly,
-                  onSelected: (v) => _set(_filter.copyWith(womenOnly: v)),
-                ),
-                ActionChip(
-                  avatar: const Icon(Icons.tune),
-                  label: Text(l.filters),
-                  onPressed: () async {
-                    final next = await showFilterSheet(context, _filter);
-                    if (next != null) _set(next);
-                  },
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: results.when(
-              skipLoadingOnRefresh: false,
-              skipLoadingOnReload: false,
-              loading: () => const StateView.loading(),
-              error: (error, _) => StateView.error(
-                error,
-                onRetry: () => ref.invalidate(searchResultsProvider),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Wrap(
+                spacing: 8,
+                children: [
+                  FilterChip(
+                    label: Text(l.nearMe),
+                    selected: filter.lat != null,
+                    onSelected: _toggleNearMe,
+                  ),
+                  FilterChip(
+                    label: Text(l.openNow),
+                    selected: filter.openNow,
+                    onSelected: (v) => _set(_filter.copyWith(openNow: v)),
+                  ),
+                  FilterChip(
+                    label: Text(l.womenOnly),
+                    selected: filter.womenOnly,
+                    onSelected: (v) => _set(_filter.copyWith(womenOnly: v)),
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.tune),
+                    label: Text(l.filters),
+                    onPressed: () async {
+                      final next = await showFilterSheet(context, _filter);
+                      if (next != null) _set(next);
+                    },
+                  ),
+                ],
               ),
-              data: (gyms) => _results(l, filter, gyms),
             ),
-          ),
-        ],
+            Expanded(
+              child: results.when(
+                skipLoadingOnRefresh: false,
+                skipLoadingOnReload: false,
+                loading: () => const StateView.loading(),
+                error: (error, _) => StateView.error(
+                  error,
+                  onRetry: () => ref.invalidate(searchResultsProvider),
+                ),
+                data: (gyms) => _results(l, filter, gyms),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

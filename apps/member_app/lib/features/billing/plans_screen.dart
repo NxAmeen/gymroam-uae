@@ -101,24 +101,26 @@ class _PlansState extends ConsumerState<PlansScreen> {
     final current = ref.watch(subscriptionProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(l.plansTitle)),
-      body: ref
-          .watch(plansProvider)
-          .when(
-            loading: () => const StateView.loading(),
-            error: (error, _) => StateView.error(
-              error,
-              onRetry: () => ref.invalidate(plansProvider),
+      body: ResponsiveBody(
+        child: ref
+            .watch(plansProvider)
+            .when(
+              loading: () => const StateView.loading(),
+              error: (error, _) => StateView.error(
+                error,
+                onRetry: () => ref.invalidate(plansProvider),
+              ),
+              data: (plans) => plans.isEmpty
+                  ? StateView.empty(message: l.noPlans)
+                  : ListView(
+                      padding: const EdgeInsets.all(16),
+                      children: [
+                        for (final plan in plans)
+                          _card(l, plan, current: current),
+                      ],
+                    ),
             ),
-            data: (plans) => plans.isEmpty
-                ? StateView.empty(message: l.noPlans)
-                : ListView(
-                    padding: const EdgeInsets.all(16),
-                    children: [
-                      for (final plan in plans)
-                        _card(l, plan, current: current),
-                    ],
-                  ),
-          ),
+      ),
     );
   }
 

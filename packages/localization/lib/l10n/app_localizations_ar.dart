@@ -199,9 +199,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scannerTitle => 'الاستقبال';
 
   @override
-  String get scannerEmpty => 'المسح غير متاح بعد.';
-
-  @override
   String get portalAdmin => 'إدارة المنصة';
 
   @override
@@ -562,9 +559,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareInvoice => 'مشاركة PDF';
 
   @override
-  String get checkInSoon => 'رمز الدخول QR قادم قريبًا.';
-
-  @override
   String get errorPhoneRequired => 'أكّد رقم هاتفك أولًا.';
 
   @override
@@ -594,4 +588,152 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorNoActivePlan => 'لا توجد لديك خطة فعّالة.';
+
+  @override
+  String get reasonTokenUsed => 'تم استخدام هذا الرمز من قبل.';
+
+  @override
+  String get reasonTokenExpired => 'انتهت صلاحية الرمز. اطلب رمزًا جديدًا.';
+
+  @override
+  String get reasonTokenInvalid => 'هذا ليس رمز GymRoam.';
+
+  @override
+  String get reasonWrongDevice => 'هذه البطاقة مرتبطة بهاتف آخر.';
+
+  @override
+  String get reasonNoPlan => 'لا توجد باقة فعّالة.';
+
+  @override
+  String get reasonPlanFrozen => 'الباقة مجمّدة.';
+
+  @override
+  String get reasonNotEnoughVisits => 'عدد الزيارات المتبقية لا يكفي.';
+
+  @override
+  String get reasonDailyLimit => 'تم بلوغ الحد اليومي لتسجيل الدخول.';
+
+  @override
+  String get reasonGymLimit => 'تم بلوغ حد هذا النادي خلال 30 يومًا.';
+
+  @override
+  String get reasonGymInactive => 'هذا النادي غير نشط.';
+
+  @override
+  String get reasonBlackout => 'لا تُقبل زيارات البطاقة في هذا الوقت.';
+
+  @override
+  String get reasonCapacityFull => 'اكتملت سعة البطاقة لهذه الساعة.';
+
+  @override
+  String get reasonWomenOnly => 'هذا الوقت للسيدات فقط.';
+
+  @override
+  String get reasonMenOnly => 'هذا الوقت للرجال فقط.';
+
+  @override
+  String get reasonTooFar => 'هاتف العضو ليس في النادي.';
+
+  @override
+  String get reasonStaffNotAssigned => 'لست معيّنًا في هذا النادي.';
+
+  @override
+  String get reasonPendingExpired => 'انتهت مهلة التأكيد. امسح مرة أخرى.';
+
+  @override
+  String get reasonStaffDeclined => 'تم رفض تسجيل الدخول.';
+
+  @override
+  String get reasonAlreadyDecided => 'تمت معالجة هذا الطلب من قبل.';
+
+  @override
+  String get reasonRequestExpired => 'انتهت صلاحية هذا الطلب.';
+
+  @override
+  String get reasonMemberNotFound => 'لا يوجد عضو بهذا الرقم.';
+
+  @override
+  String get reasonRateLimited => 'محاولات كثيرة. انتظر قليلًا.';
+
+  @override
+  String get reasonPhotoRequired => 'أضف صورة شخصية قبل تسجيل الدخول.';
+
+  @override
+  String get reasonDeviceCooldown => 'غيّرت الهاتف مؤخرًا. حاول لاحقًا.';
+
+  @override
+  String get qrHint => 'أظهر هذا الرمز في الاستقبال. يتجدد تلقائيًا.';
+
+  @override
+  String get useThisPhone => 'استخدم هذا الهاتف';
+
+  @override
+  String get visitHistory => 'سجل الزيارات';
+
+  @override
+  String get noVisits => 'لا توجد زيارات بعد.';
+
+  @override
+  String get visitAccepted => 'مقبولة';
+
+  @override
+  String manualRequestAsk(String gym) {
+    return 'هل زرت $gym؟';
+  }
+
+  @override
+  String get yesIVisited => 'نعم، زرته';
+
+  @override
+  String get noIDidNot => 'لا';
+
+  @override
+  String get scanCode => 'امسح رمز العضو';
+
+  @override
+  String get checkPhoto => 'تأكد من مطابقة الصورة للشخص.';
+
+  @override
+  String get acceptVisit => 'قبول';
+
+  @override
+  String get declineVisit => 'رفض';
+
+  @override
+  String get noLocationConfirm =>
+      'لا يوجد موقع من هاتف العضو. أؤكد أن العضو موجود هنا.';
+
+  @override
+  String get checkinAccepted => 'تم تسجيل الدخول';
+
+  @override
+  String get checkinRefused => 'غير مقبول';
+
+  @override
+  String get scanNext => 'العضو التالي';
+
+  @override
+  String get todaysVisits => 'زيارات اليوم';
+
+  @override
+  String get manualRequest => 'العضو بلا إنترنت';
+
+  @override
+  String get memberPhone => 'رقم هاتف العضو';
+
+  @override
+  String get manualRequestSent =>
+      'تم إرسال الطلب. يؤكده العضو في التطبيق خلال 24 ساعة.';
+
+  @override
+  String get reportIssue => 'الإبلاغ عن مشكلة';
+
+  @override
+  String get reportSent => 'تم إرسال البلاغ.';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get noGymAssigned => 'لا يوجد نادٍ معيّن لحسابك.';
 }

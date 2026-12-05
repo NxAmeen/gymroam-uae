@@ -33,32 +33,36 @@ class _WaiverState extends ConsumerState<WaiverScreen> {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.waiverTitle)),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
-            children: [
-              Expanded(
-                child: SingleChildScrollView(child: Text(l.waiverPlaceholder)),
-              ),
-              CheckboxListTile(
-                value: _agreed,
-                onChanged: (v) => setState(() => _agreed = v ?? false),
-                title: Text(l.acceptTerms),
-                controlAffinity: ListTileControlAffinity.leading,
-              ),
-              FilledButton(
-                key: const Key('acceptButton'),
-                onPressed: _agreed && !_busy ? _accept : null,
-                child: Text(l.accept),
-              ),
-              TextButton(
-                onPressed: () => ref.read(authRepositoryProvider).signOut(),
-                child: Text(l.signOut),
-              ),
-            ],
+      body: ResponsiveBody(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Text(l.waiverPlaceholder),
+                  ),
+                ),
+                CheckboxListTile(
+                  value: _agreed,
+                  onChanged: (v) => setState(() => _agreed = v ?? false),
+                  title: Text(l.acceptTerms),
+                  controlAffinity: ListTileControlAffinity.leading,
+                ),
+                FilledButton(
+                  key: const Key('acceptButton'),
+                  onPressed: _agreed && !_busy ? _accept : null,
+                  child: Text(l.accept),
+                ),
+                TextButton(
+                  onPressed: () => ref.read(authRepositoryProvider).signOut(),
+                  child: Text(l.signOut),
+                ),
+              ],
+            ),
           ),
         ),
       ),

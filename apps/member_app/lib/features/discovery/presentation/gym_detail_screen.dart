@@ -25,13 +25,15 @@ class GymDetailScreen extends ConsumerWidget {
     final detail = ref.watch(gymDetailProvider(id));
     return Scaffold(
       appBar: AppBar(actions: [_FavouriteButton(id)]),
-      body: detail.when(
-        loading: () => const StateView.loading(),
-        error: (error, _) => StateView.error(
-          error,
-          onRetry: () => ref.invalidate(gymDetailProvider(id)),
+      body: ResponsiveBody(
+        child: detail.when(
+          loading: () => const StateView.loading(),
+          error: (error, _) => StateView.error(
+            error,
+            onRetry: () => ref.invalidate(gymDetailProvider(id)),
+          ),
+          data: (d) => _body(context, ref, d),
         ),
-        data: (d) => _body(context, ref, d),
       ),
     );
   }

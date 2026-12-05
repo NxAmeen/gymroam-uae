@@ -200,9 +200,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scannerTitle => 'Reception';
 
   @override
-  String get scannerEmpty => 'Scanning is not available yet.';
-
-  @override
   String get portalAdmin => 'Platform admin';
 
   @override
@@ -566,9 +563,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareInvoice => 'Share PDF';
 
   @override
-  String get checkInSoon => 'Your QR pass is coming soon.';
-
-  @override
   String get errorPhoneRequired => 'Verify your phone first.';
 
   @override
@@ -598,4 +592,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorNoActivePlan => 'You have no active plan.';
+
+  @override
+  String get reasonTokenUsed => 'This code was already used.';
+
+  @override
+  String get reasonTokenExpired => 'This code has expired. Ask for a new one.';
+
+  @override
+  String get reasonTokenInvalid => 'This is not a GymRoam code.';
+
+  @override
+  String get reasonWrongDevice => 'This pass is linked to a different phone.';
+
+  @override
+  String get reasonNoPlan => 'There is no active plan.';
+
+  @override
+  String get reasonPlanFrozen => 'The plan is frozen.';
+
+  @override
+  String get reasonNotEnoughVisits => 'Not enough visits left.';
+
+  @override
+  String get reasonDailyLimit => 'The daily check-in limit is reached.';
+
+  @override
+  String get reasonGymLimit => 'The 30-day limit for this gym is reached.';
+
+  @override
+  String get reasonGymInactive => 'This gym is not active.';
+
+  @override
+  String get reasonBlackout => 'Pass visits are not accepted at this time.';
+
+  @override
+  String get reasonCapacityFull => 'Pass capacity is full for this hour.';
+
+  @override
+  String get reasonWomenOnly => 'This time is for women only.';
+
+  @override
+  String get reasonMenOnly => 'This time is for men only.';
+
+  @override
+  String get reasonTooFar => 'The member’s phone is not at the gym.';
+
+  @override
+  String get reasonStaffNotAssigned => 'You are not assigned to this gym.';
+
+  @override
+  String get reasonPendingExpired => 'Confirmation took too long. Scan again.';
+
+  @override
+  String get reasonStaffDeclined => 'Check-in declined.';
+
+  @override
+  String get reasonAlreadyDecided => 'This check-in was already handled.';
+
+  @override
+  String get reasonRequestExpired => 'This request has expired.';
+
+  @override
+  String get reasonMemberNotFound => 'No member has this phone number.';
+
+  @override
+  String get reasonRateLimited => 'Too many attempts. Wait a moment.';
+
+  @override
+  String get reasonPhotoRequired => 'Add a profile photo before checking in.';
+
+  @override
+  String get reasonDeviceCooldown =>
+      'You changed phones recently. Try again later.';
+
+  @override
+  String get qrHint => 'Show this code at reception. It renews by itself.';
+
+  @override
+  String get useThisPhone => 'Use this phone';
+
+  @override
+  String get visitHistory => 'Visit history';
+
+  @override
+  String get noVisits => 'No visits yet.';
+
+  @override
+  String get visitAccepted => 'Accepted';
+
+  @override
+  String manualRequestAsk(String gym) {
+    return 'Did you visit $gym?';
+  }
+
+  @override
+  String get yesIVisited => 'Yes, I visited';
+
+  @override
+  String get noIDidNot => 'No';
+
+  @override
+  String get scanCode => 'Scan member code';
+
+  @override
+  String get checkPhoto => 'Check that the photo matches the person.';
+
+  @override
+  String get acceptVisit => 'Accept';
+
+  @override
+  String get declineVisit => 'Decline';
+
+  @override
+  String get noLocationConfirm =>
+      'No location from the member’s phone. I confirm the member is here.';
+
+  @override
+  String get checkinAccepted => 'Checked in';
+
+  @override
+  String get checkinRefused => 'Not accepted';
+
+  @override
+  String get scanNext => 'Next member';
+
+  @override
+  String get todaysVisits => 'Today’s visits';
+
+  @override
+  String get manualRequest => 'Member has no data';
+
+  @override
+  String get memberPhone => 'Member’s phone number';
+
+  @override
+  String get manualRequestSent =>
+      'Request sent. The member confirms it in the app within 24 hours.';
+
+  @override
+  String get reportIssue => 'Report an issue';
+
+  @override
+  String get reportSent => 'Report sent.';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get noGymAssigned => 'No gym is assigned to your account.';
 }

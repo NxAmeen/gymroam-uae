@@ -5,10 +5,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localization/localization.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_client/supabase_client.dart';
+
+import 'src/providers.dart';
+import 'src/reception.dart';
 
 Future<void> main() => runGymRoamApp(
   app: const ScannerApp(),
   redirectUrl: 'ae.gymroam.scanner://login-callback',
+  overrides: (client) => [
+    receptionRepositoryProvider.overrideWithValue(
+      SupabaseReceptionRepository(client),
+    ),
+  ],
 );
 
 final _router = Provider<GoRouter>(
@@ -18,7 +27,7 @@ final _router = Provider<GoRouter>(
         path: '/',
         builder: (_, _) => RoleGate(
           allowed: const {UserRole.gymStaff, UserRole.gymManager},
-          builder: (_) => const _Reception(),
+          builder: (_) => const Reception(),
         ),
       ),
     ],
@@ -37,23 +46,4 @@ class ScannerApp extends ConsumerWidget {
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: ref.watch(_router),
   );
-}
-
-class _Reception extends StatelessWidget {
-  const _Reception();
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l.scannerTitle),
-        actions: const [SignOutButton()],
-      ),
-      body: StateView.empty(
-        message: l.scannerEmpty,
-        icon: Icons.qr_code_scanner,
-      ),
-    );
-  }
 }

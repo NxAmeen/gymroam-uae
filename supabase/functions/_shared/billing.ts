@@ -17,11 +17,11 @@ export interface Reply {
   body: Record<string, unknown>;
 }
 
-const ok = (body: Record<string, unknown> = { ok: true }): Reply => ({ status: 200, body });
-const fail = (status: number, error: string): Reply => ({ status, body: { error } });
+export const ok = (body: Record<string, unknown> = { ok: true }): Reply => ({ status: 200, body });
+export const fail = (status: number, error: string): Reply => ({ status, body: { error } });
 
 /** Database rules raise short upper-case codes; anything else is an internal error. */
-async function guarded(run: () => Promise<Reply>): Promise<Reply> {
+export async function guarded(run: () => Promise<Reply>): Promise<Reply> {
   try {
     return await run();
   } catch (error) {

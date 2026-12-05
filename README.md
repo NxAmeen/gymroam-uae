@@ -80,3 +80,12 @@ cd packages/localization && flutter gen-l10n
 - Google and Apple sign-in need client IDs and secrets in the Supabase project.
 - SMS delivery needs a provider.
 - Terms, privacy and waiver texts are placeholders for a lawyer to replace.
+
+## Check-in
+
+Set `CHECKIN_TOKEN_SECRET` (a long random string) in `supabase/functions/.env` before serving the functions.
+`issue_checkin_token` is the member side (QR pass, phone binding, manual-request answers);
+`redeem_checkin` is reception. All rules are in `supabase/migrations/20261205000006_checkin.sql`.
+
+Gym staff are linked in the `gym_staff` table. Push messages are queued in `notifications` but not
+sent yet: sending needs a Firebase project.

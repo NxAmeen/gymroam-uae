@@ -1,6 +1,9 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import type { Deps, Reply } from './billing.ts';
+import type { CheckinDeps } from './checkin.ts';
 import { MockProvider } from './payments.ts';
+
+const PHOTO_BUCKET = 'profile-photos';
 
 export const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -46,4 +49,20 @@ export async function userId(request: Request): Promise<string | null> {
   if (!token) return null;
   const { data } = await admin().auth.getUser(token);
   return data.user?.id ?? null;
+}
+
+export function checkinDeps(): CheckinDeps {
+  const client = admin();
+  return {
+    secret: Deno.env.get('CHECKIN_TOKEN_SECRET') ?? '',
+    async call(fn, args) {
+      const { data, error } = await client.rpc(fn, args);
+      if (error) throw error;
+      return data;
+    },
+    async photoUrl(path) {
+      const { data } = await client.storage.from(PHOTO_BUCKET).createSignedUrl(path, 120);
+      return data?.signedUrl ?? null;
+    },
+  };
 }

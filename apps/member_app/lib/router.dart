@@ -9,6 +9,8 @@ import 'features/billing/home_screen.dart';
 import 'features/billing/invoices_screen.dart';
 import 'features/billing/plans_screen.dart';
 import 'features/billing/subscription_screen.dart';
+import 'features/checkin/checkin_screen.dart';
+import 'features/checkin/visits_screen.dart';
 import 'features/discovery/presentation/explore_screen.dart';
 import 'features/discovery/presentation/gym_detail_screen.dart';
 import 'features/discovery/presentation/saved_screen.dart';
@@ -56,6 +58,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const ProfileSetupScreen(),
       ),
       GoRoute(path: '/waiver', builder: (_, _) => const WaiverScreen()),
+      GoRoute(path: '/visits', builder: (_, _) => const VisitsScreen()),
       GoRoute(path: '/plans', builder: (_, _) => const PlansScreen()),
       GoRoute(
         path: '/subscription',

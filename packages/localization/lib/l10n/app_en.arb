@@ -62,7 +62,6 @@
   "noAccessTitle": "No access",
   "noAccessBody": "This account cannot use this app.",
   "scannerTitle": "Reception",
-  "scannerEmpty": "Scanning is not available yet.",
   "portalAdmin": "Platform admin",
   "portalManager": "Gym manager",
   "portalCompany": "Company admin",
@@ -184,7 +183,6 @@
   "invoices": "Invoices",
   "noInvoices": "No invoices yet.",
   "shareInvoice": "Share PDF",
-  "checkInSoon": "Your QR pass is coming soon.",
   "errorPhoneRequired": "Verify your phone first.",
   "errorProfileRequired": "Complete your profile first.",
   "errorConsentRequired": "Accept the latest terms first.",
@@ -239,5 +237,60 @@
         "type": "String"
       }
     }
-  }
+  },
+  "reasonTokenUsed": "This code was already used.",
+  "reasonTokenExpired": "This code has expired. Ask for a new one.",
+  "reasonTokenInvalid": "This is not a GymRoam code.",
+  "reasonWrongDevice": "This pass is linked to a different phone.",
+  "reasonNoPlan": "There is no active plan.",
+  "reasonPlanFrozen": "The plan is frozen.",
+  "reasonNotEnoughVisits": "Not enough visits left.",
+  "reasonDailyLimit": "The daily check-in limit is reached.",
+  "reasonGymLimit": "The 30-day limit for this gym is reached.",
+  "reasonGymInactive": "This gym is not active.",
+  "reasonBlackout": "Pass visits are not accepted at this time.",
+  "reasonCapacityFull": "Pass capacity is full for this hour.",
+  "reasonWomenOnly": "This time is for women only.",
+  "reasonMenOnly": "This time is for men only.",
+  "reasonTooFar": "The member’s phone is not at the gym.",
+  "reasonStaffNotAssigned": "You are not assigned to this gym.",
+  "reasonPendingExpired": "Confirmation took too long. Scan again.",
+  "reasonStaffDeclined": "Check-in declined.",
+  "reasonAlreadyDecided": "This check-in was already handled.",
+  "reasonRequestExpired": "This request has expired.",
+  "reasonMemberNotFound": "No member has this phone number.",
+  "reasonRateLimited": "Too many attempts. Wait a moment.",
+  "reasonPhotoRequired": "Add a profile photo before checking in.",
+  "reasonDeviceCooldown": "You changed phones recently. Try again later.",
+  "qrHint": "Show this code at reception. It renews by itself.",
+  "useThisPhone": "Use this phone",
+  "visitHistory": "Visit history",
+  "noVisits": "No visits yet.",
+  "visitAccepted": "Accepted",
+  "manualRequestAsk": "Did you visit {gym}?",
+  "@manualRequestAsk": {
+    "placeholders": {
+      "gym": {
+        "type": "String"
+      }
+    }
+  },
+  "yesIVisited": "Yes, I visited",
+  "noIDidNot": "No",
+  "scanCode": "Scan member code",
+  "checkPhoto": "Check that the photo matches the person.",
+  "acceptVisit": "Accept",
+  "declineVisit": "Decline",
+  "noLocationConfirm": "No location from the member’s phone. I confirm the member is here.",
+  "checkinAccepted": "Checked in",
+  "checkinRefused": "Not accepted",
+  "scanNext": "Next member",
+  "todaysVisits": "Today’s visits",
+  "manualRequest": "Member has no data",
+  "memberPhone": "Member’s phone number",
+  "manualRequestSent": "Request sent. The member confirms it in the app within 24 hours.",
+  "reportIssue": "Report an issue",
+  "reportSent": "Report sent.",
+  "send": "Send",
+  "noGymAssigned": "No gym is assigned to your account."
 }

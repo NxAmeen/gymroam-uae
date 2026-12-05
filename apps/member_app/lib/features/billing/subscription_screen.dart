@@ -1,3 +1,4 @@
+import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:domain_models/domain_models.dart';
@@ -56,38 +57,40 @@ class SubscriptionScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.mySubscription)),
-      body: PlanGate(
-        builder: (subscription, plan) {
-          final active = subscription.status == SubscriptionStatus.active;
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              SubscriptionSummary(subscription, plan),
-              const SizedBox(height: 16),
-              if (active)
-                FilledButton(
-                  onPressed: () => context.push('/plans'),
-                  child: Text(l.changePlan),
+      body: ResponsiveBody(
+        child: PlanGate(
+          builder: (subscription, plan) {
+            final active = subscription.status == SubscriptionStatus.active;
+            return ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                SubscriptionSummary(subscription, plan),
+                const SizedBox(height: 16),
+                if (active)
+                  FilledButton(
+                    onPressed: () => context.push('/plans'),
+                    child: Text(l.changePlan),
+                  ),
+                if (active && (plan?.freezeAllowed ?? false))
+                  OutlinedButton(onPressed: freeze, child: Text(l.freezePlan)),
+                if (plan?.autoRenew ?? false)
+                  subscription.cancelAtPeriodEnd
+                      ? OutlinedButton(
+                          onPressed: () => run(repository.resumeRenewal),
+                          child: Text(l.resumeRenewal),
+                        )
+                      : TextButton(
+                          onPressed: cancel,
+                          child: Text(l.cancelRenewal),
+                        ),
+                TextButton(
+                  onPressed: () => context.push('/invoices'),
+                  child: Text(l.invoices),
                 ),
-              if (active && (plan?.freezeAllowed ?? false))
-                OutlinedButton(onPressed: freeze, child: Text(l.freezePlan)),
-              if (plan?.autoRenew ?? false)
-                subscription.cancelAtPeriodEnd
-                    ? OutlinedButton(
-                        onPressed: () => run(repository.resumeRenewal),
-                        child: Text(l.resumeRenewal),
-                      )
-                    : TextButton(
-                        onPressed: cancel,
-                        child: Text(l.cancelRenewal),
-                      ),
-              TextButton(
-                onPressed: () => context.push('/invoices'),
-                child: Text(l.invoices),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }

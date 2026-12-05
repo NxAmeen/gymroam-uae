@@ -60,63 +60,75 @@ class GymsScreen extends ConsumerWidget {
         icon: const Icon(Icons.add),
         label: Text(l.addGym),
       ),
-      body: gyms.when(
-        loading: () => const StateView.loading(),
-        error: (error, _) => StateView.error(
-          error,
-          onRetry: () => ref.invalidate(adminGymsProvider),
+      body: ResponsiveBody(
+        maxWidth: 960,
+        child: gyms.when(
+          loading: () => const StateView.loading(),
+          error: (error, _) => StateView.error(
+            error,
+            onRetry: () => ref.invalidate(adminGymsProvider),
+          ),
+          data: (list) => list.isEmpty
+              ? StateView.empty(message: l.noGymsYet)
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+                  itemCount: list.length,
+                  itemBuilder: (_, i) {
+                    final gym = list[i];
+                    final active = gym.status == GymStatus.active;
+                    final narrow =
+                        MediaQuery.sizeOf(context).width < compactWidth;
+                    final details = Text(
+                      [
+                        emirateName(l, gym.emirate),
+                        tierName(l, gym.tier),
+                        formatAed(gym.payoutFils ?? 0, l.localeName),
+                        statusName(l, gym.status ?? GymStatus.pending),
+                      ].join(' · '),
+                    );
+                    final actions = Wrap(
+                      spacing: 8,
+                      children: [
+                        IconButton(
+                          tooltip: l.addPhoto,
+                          icon: const Icon(Icons.add_a_photo_outlined),
+                          onPressed: () => addPhoto(gym),
+                        ),
+                        IconButton(
+                          tooltip: l.editGym,
+                          icon: const Icon(Icons.edit_outlined),
+                          onPressed: () => edit(gym),
+                        ),
+                        OutlinedButton(
+                          onPressed: () => run(
+                            () => ref
+                                .read(adminGymRepositoryProvider)
+                                .setStatus(
+                                  gym.id,
+                                  active
+                                      ? GymStatus.suspended
+                                      : GymStatus.active,
+                                ),
+                          ),
+                          child: Text(active ? l.suspend : l.approve),
+                        ),
+                      ],
+                    );
+                    return Card(
+                      child: ListTile(
+                        title: Text(gymName(l, gym)),
+                        subtitle: narrow
+                            ? Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [details, actions],
+                              )
+                            : details,
+                        trailing: narrow ? null : actions,
+                      ),
+                    );
+                  },
+                ),
         ),
-        data: (list) => list.isEmpty
-            ? StateView.empty(message: l.noGymsYet)
-            : ListView.builder(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
-                itemCount: list.length,
-                itemBuilder: (_, i) {
-                  final gym = list[i];
-                  final active = gym.status == GymStatus.active;
-                  return Card(
-                    child: ListTile(
-                      title: Text(gymName(l, gym)),
-                      subtitle: Text(
-                        [
-                          emirateName(l, gym.emirate),
-                          tierName(l, gym.tier),
-                          formatAed(gym.payoutFils ?? 0, l.localeName),
-                          statusName(l, gym.status ?? GymStatus.pending),
-                        ].join(' · '),
-                      ),
-                      trailing: Wrap(
-                        spacing: 8,
-                        children: [
-                          IconButton(
-                            tooltip: l.addPhoto,
-                            icon: const Icon(Icons.add_a_photo_outlined),
-                            onPressed: () => addPhoto(gym),
-                          ),
-                          IconButton(
-                            tooltip: l.editGym,
-                            icon: const Icon(Icons.edit_outlined),
-                            onPressed: () => edit(gym),
-                          ),
-                          OutlinedButton(
-                            onPressed: () => run(
-                              () => ref
-                                  .read(adminGymRepositoryProvider)
-                                  .setStatus(
-                                    gym.id,
-                                    active
-                                        ? GymStatus.suspended
-                                        : GymStatus.active,
-                                  ),
-                            ),
-                            child: Text(active ? l.suspend : l.approve),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
       ),
     );
   }

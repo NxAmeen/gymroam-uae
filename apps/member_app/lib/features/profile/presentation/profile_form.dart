@@ -13,7 +13,7 @@ class ProfileSetupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(AppLocalizations.of(context).profileSetupTitle)),
-    body: const SafeArea(child: ProfileForm()),
+    body: ResponsiveBody(child: const SafeArea(child: ProfileForm())),
   );
 }
 

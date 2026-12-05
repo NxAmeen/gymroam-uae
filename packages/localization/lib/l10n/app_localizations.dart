@@ -470,12 +470,6 @@ abstract class AppLocalizations {
   /// **'Reception'**
   String get scannerTitle;
 
-  /// No description provided for @scannerEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanning is not available yet.'**
-  String get scannerEmpty;
-
   /// No description provided for @portalAdmin.
   ///
   /// In en, this message translates to:
@@ -1160,12 +1154,6 @@ abstract class AppLocalizations {
   /// **'Share PDF'**
   String get shareInvoice;
 
-  /// No description provided for @checkInSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Your QR pass is coming soon.'**
-  String get checkInSoon;
-
   /// No description provided for @errorPhoneRequired.
   ///
   /// In en, this message translates to:
@@ -1225,6 +1213,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have no active plan.'**
   String get errorNoActivePlan;
+
+  /// No description provided for @reasonTokenUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This code was already used.'**
+  String get reasonTokenUsed;
+
+  /// No description provided for @reasonTokenExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Ask for a new one.'**
+  String get reasonTokenExpired;
+
+  /// No description provided for @reasonTokenInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a GymRoam code.'**
+  String get reasonTokenInvalid;
+
+  /// No description provided for @reasonWrongDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This pass is linked to a different phone.'**
+  String get reasonWrongDevice;
+
+  /// No description provided for @reasonNoPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no active plan.'**
+  String get reasonNoPlan;
+
+  /// No description provided for @reasonPlanFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan is frozen.'**
+  String get reasonPlanFrozen;
+
+  /// No description provided for @reasonNotEnoughVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough visits left.'**
+  String get reasonNotEnoughVisits;
+
+  /// No description provided for @reasonDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The daily check-in limit is reached.'**
+  String get reasonDailyLimit;
+
+  /// No description provided for @reasonGymLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The 30-day limit for this gym is reached.'**
+  String get reasonGymLimit;
+
+  /// No description provided for @reasonGymInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This gym is not active.'**
+  String get reasonGymInactive;
+
+  /// No description provided for @reasonBlackout.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass visits are not accepted at this time.'**
+  String get reasonBlackout;
+
+  /// No description provided for @reasonCapacityFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass capacity is full for this hour.'**
+  String get reasonCapacityFull;
+
+  /// No description provided for @reasonWomenOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This time is for women only.'**
+  String get reasonWomenOnly;
+
+  /// No description provided for @reasonMenOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This time is for men only.'**
+  String get reasonMenOnly;
+
+  /// No description provided for @reasonTooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'The member’s phone is not at the gym.'**
+  String get reasonTooFar;
+
+  /// No description provided for @reasonStaffNotAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not assigned to this gym.'**
+  String get reasonStaffNotAssigned;
+
+  /// No description provided for @reasonPendingExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation took too long. Scan again.'**
+  String get reasonPendingExpired;
+
+  /// No description provided for @reasonStaffDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in declined.'**
+  String get reasonStaffDeclined;
+
+  /// No description provided for @reasonAlreadyDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'This check-in was already handled.'**
+  String get reasonAlreadyDecided;
+
+  /// No description provided for @reasonRequestExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This request has expired.'**
+  String get reasonRequestExpired;
+
+  /// No description provided for @reasonMemberNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No member has this phone number.'**
+  String get reasonMemberNotFound;
+
+  /// No description provided for @reasonRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a moment.'**
+  String get reasonRateLimited;
+
+  /// No description provided for @reasonPhotoRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a profile photo before checking in.'**
+  String get reasonPhotoRequired;
+
+  /// No description provided for @reasonDeviceCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'You changed phones recently. Try again later.'**
+  String get reasonDeviceCooldown;
+
+  /// No description provided for @qrHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this code at reception. It renews by itself.'**
+  String get qrHint;
+
+  /// No description provided for @useThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this phone'**
+  String get useThisPhone;
+
+  /// No description provided for @visitHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit history'**
+  String get visitHistory;
+
+  /// No description provided for @noVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits yet.'**
+  String get noVisits;
+
+  /// No description provided for @visitAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get visitAccepted;
+
+  /// No description provided for @manualRequestAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you visit {gym}?'**
+  String manualRequestAsk(String gym);
+
+  /// No description provided for @yesIVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I visited'**
+  String get yesIVisited;
+
+  /// No description provided for @noIDidNot.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get noIDidNot;
+
+  /// No description provided for @scanCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan member code'**
+  String get scanCode;
+
+  /// No description provided for @checkPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the photo matches the person.'**
+  String get checkPhoto;
+
+  /// No description provided for @acceptVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptVisit;
+
+  /// No description provided for @declineVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get declineVisit;
+
+  /// No description provided for @noLocationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'No location from the member’s phone. I confirm the member is here.'**
+  String get noLocationConfirm;
+
+  /// No description provided for @checkinAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in'**
+  String get checkinAccepted;
+
+  /// No description provided for @checkinRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get checkinRefused;
+
+  /// No description provided for @scanNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next member'**
+  String get scanNext;
+
+  /// No description provided for @todaysVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s visits'**
+  String get todaysVisits;
+
+  /// No description provided for @manualRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Member has no data'**
+  String get manualRequest;
+
+  /// No description provided for @memberPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Member’s phone number'**
+  String get memberPhone;
+
+  /// No description provided for @manualRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The member confirms it in the app within 24 hours.'**
+  String get manualRequestSent;
+
+  /// No description provided for @reportIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Report an issue'**
+  String get reportIssue;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent.'**
+  String get reportSent;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @noGymAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'No gym is assigned to your account.'**
+  String get noGymAssigned;
 }
 
 class _AppLocalizationsDelegate
