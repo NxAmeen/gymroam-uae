@@ -8,10 +8,12 @@ import 'package:member_app/app.dart';
 
 import 'package:member_app/features/discovery/presentation/providers.dart';
 
+import 'package:member_app/features/billing/providers.dart';
+
 import 'fakes.dart';
 
 const user = AuthUser(id: 'u1', phoneVerified: true);
-const emptyHome = 'Your plan and visits will appear here.';
+const emptyHome = 'You have no active plan.';
 
 Future<ProviderContainer> start(
   WidgetTester tester,
@@ -26,6 +28,7 @@ Future<ProviderContainer> start(
     overrides: [
       authRepositoryProvider.overrideWithValue(auth),
       profileRepositoryProvider.overrideWithValue(profiles),
+      billingRepositoryProvider.overrideWithValue(FakeBilling()),
       gymRepositoryProvider.overrideWithValue(FakeGyms()),
     ],
   );
@@ -66,7 +69,7 @@ void main() {
       expect(find.text(tab), findsWidgets);
     }
     await tapKey(tester, 'checkInButton');
-    expect(find.text('You need a plan to check in.'), findsOneWidget);
+    expect(find.text('View plans'), findsOneWidget);
   });
 
   testWidgets('an under-18 date of birth is refused', (tester) async {

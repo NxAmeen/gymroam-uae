@@ -114,3 +114,80 @@ class FakeGyms implements GymRepository {
   Future<void> setFavourite(String id, bool on) async =>
       on ? saved.add(id) : saved.remove(id);
 }
+
+class FakeBilling implements BillingRepository {
+  static const roam8 = Plan(
+    id: 'p8',
+    code: 'roam_8',
+    nameEn: 'Roam 8',
+    nameAr: 'روم 8',
+    priceFils: 29900,
+    visits: 8,
+    durationDays: 30,
+    autoRenew: true,
+    freezeAllowed: true,
+  );
+
+  Subscription? current;
+  AppFailure? checkoutFailure;
+  final calls = <String>[];
+  List<Invoice> issued = [];
+
+  static Subscription active({
+    bool cancelled = false,
+    SubscriptionStatus status = SubscriptionStatus.active,
+  }) => Subscription(
+    id: 's1',
+    planId: 'p8',
+    status: status,
+    endsAt: DateTime.utc(2027, 1, 4),
+    visitsLeft: 8,
+    cancelAtPeriodEnd: cancelled,
+  );
+
+  @override
+  Future<List<Plan>> plans() async => [roam8];
+  @override
+  Future<Subscription?> currentSubscription() async => current;
+
+  @override
+  Future<Checkout> startCheckout(String planCode) async {
+    if (checkoutFailure != null) throw checkoutFailure!;
+    calls.add('checkout $planCode');
+    return Checkout(
+      paymentId: 'pay1',
+      amountFils: 29900,
+      url: Uri.parse('mock://checkout/pay1'),
+    );
+  }
+
+  @override
+  Future<void> completeMockPayment(
+    String paymentId, {
+    required bool success,
+  }) async {
+    calls.add('pay $success');
+    if (success) current = active();
+  }
+
+  @override
+  Future<void> cancelRenewal() async {
+    calls.add('cancel');
+    current = active(cancelled: true);
+  }
+
+  @override
+  Future<void> resumeRenewal() async {
+    calls.add('resume');
+    current = active();
+  }
+
+  @override
+  Future<void> freeze(int days) async {
+    calls.add('freeze $days');
+    current = active(status: SubscriptionStatus.frozen);
+  }
+
+  @override
+  Future<List<Invoice>> invoices() async => issued;
+}

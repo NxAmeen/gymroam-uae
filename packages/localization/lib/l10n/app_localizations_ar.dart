@@ -172,12 +172,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tabProfile => 'الملف الشخصي';
 
   @override
-  String get homeEmpty => 'ستظهر خطتك وزياراتك هنا.';
-
-  @override
-  String get checkInEmpty => 'تحتاج إلى خطة لتسجيل الدخول.';
-
-  @override
   String get tripsEmpty => 'لا توجد صالات محفوظة بعد.';
 
   @override
@@ -443,4 +437,161 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noGymsYet => 'لا توجد صالات بعد.';
+
+  @override
+  String get noPlan => 'لا توجد لديك خطة فعّالة.';
+
+  @override
+  String get viewPlans => 'عرض الخطط';
+
+  @override
+  String get plansTitle => 'الخطط';
+
+  @override
+  String get choosePlan => 'اختيار';
+
+  @override
+  String get currentPlan => 'خطتك الحالية';
+
+  @override
+  String get noPlans => 'لا توجد خطط متاحة حاليًا.';
+
+  @override
+  String planSummary(String visits, String days) {
+    return 'عدد الزيارات: $visits، مدة الصلاحية بالأيام: $days';
+  }
+
+  @override
+  String get vatIncluded => 'يشمل ضريبة القيمة المضافة 5%';
+
+  @override
+  String get renewsAutomatically => 'تتجدد تلقائيًا حتى تلغيها';
+
+  @override
+  String get noAutoRenew => 'لا تتجدد تلقائيًا';
+
+  @override
+  String get upgradeNote =>
+      'تدفع السعر كاملًا الآن. تبدأ مدة جديدة وتُنقل زياراتك غير المستخدمة.';
+
+  @override
+  String get continueToPay => 'المتابعة إلى الدفع';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get testPayment => 'دفعة تجريبية';
+
+  @override
+  String get testPaymentNote =>
+      'لا يتم تحويل أي مبلغ. هذه بديلة عن صفحة الدفع.';
+
+  @override
+  String get payNow => 'ادفع';
+
+  @override
+  String get declinePayment => 'رفض';
+
+  @override
+  String get paymentSuccess => 'خطتك مفعّلة الآن.';
+
+  @override
+  String get paymentFailed => 'لم تكتمل عملية الدفع.';
+
+  @override
+  String get paymentPending => 'ستُفعَّل خطتك بعد تأكيد الدفع.';
+
+  @override
+  String visitsLeft(String count) {
+    return 'الزيارات المتبقية: $count';
+  }
+
+  @override
+  String endsOn(String date) {
+    return 'تنتهي في $date';
+  }
+
+  @override
+  String renewsOn(String date) {
+    return 'تتجدد في $date';
+  }
+
+  @override
+  String frozenUntil(String date) {
+    return 'مجمّدة حتى $date';
+  }
+
+  @override
+  String get mySubscription => 'اشتراكي';
+
+  @override
+  String get changePlan => 'تغيير الخطة';
+
+  @override
+  String get cancelRenewal => 'إلغاء التجديد';
+
+  @override
+  String get cancelRenewalConfirm => 'تبقى خطتك فعّالة حتى نهايتها ولن تتجدد.';
+
+  @override
+  String get resumeRenewal => 'استئناف التجديد';
+
+  @override
+  String get freezePlan => 'تجميد الخطة';
+
+  @override
+  String get freezeNote =>
+      'مرة في السنة، من 7 إلى 30 يومًا. يتأخر تاريخ الانتهاء بالعدد نفسه من الأيام.';
+
+  @override
+  String daysCount(String count) {
+    return 'عدد الأيام: $count';
+  }
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get invoices => 'الفواتير';
+
+  @override
+  String get noInvoices => 'لا توجد فواتير بعد.';
+
+  @override
+  String get shareInvoice => 'مشاركة PDF';
+
+  @override
+  String get checkInSoon => 'رمز الدخول QR قادم قريبًا.';
+
+  @override
+  String get errorPhoneRequired => 'أكّد رقم هاتفك أولًا.';
+
+  @override
+  String get errorProfileRequired => 'أكمل ملفك الشخصي أولًا.';
+
+  @override
+  String get errorConsentRequired => 'وافق على أحدث الشروط أولًا.';
+
+  @override
+  String get errorPlanUnavailable => 'لم تعد هذه الخطة متاحة.';
+
+  @override
+  String get errorPlanFrozen => 'خطتك مجمّدة.';
+
+  @override
+  String get errorAlreadySubscribed => 'لديك هذه الخطة بالفعل.';
+
+  @override
+  String get errorNotUpgrade =>
+      'يمكنك التبديل إلى هذه الخطة بعد انتهاء خطتك الحالية.';
+
+  @override
+  String get errorFreezeUsed => 'لقد استخدمت التجميد هذا العام.';
+
+  @override
+  String get errorFreezeNotAllowed => 'لا يمكن تجميد هذه الخطة.';
+
+  @override
+  String get errorNoActivePlan => 'لا توجد لديك خطة فعّالة.';
 }

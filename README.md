@@ -54,6 +54,20 @@ on, set the `MAPS_API_KEY` environment variable for the native build (on iOS,
 add it as a build setting) and pass `--dart-define=MAPS_ENABLED=true`. Restrict
 the key to the app's package name and bundle ID.
 
+## Payments (mock only)
+
+Copy `supabase/functions/.env.example` to `supabase/functions/.env`, set a random
+`PAYMENT_WEBHOOK_SECRET` and `ALLOW_MOCK_PAYMENTS=true` (development only), then:
+
+```
+npx supabase functions serve --env-file supabase/functions/.env
+```
+
+Renewals and expiry need a scheduled POST to `manage_subscription` with
+`{"action":"run_renewals"}` and the `x-cron-secret` header, at least hourly. It is
+not scheduled yet. Before launch, set the company details in `app_config` key
+`invoice_seller`.
+
 ## After changing models or strings
 
 ```

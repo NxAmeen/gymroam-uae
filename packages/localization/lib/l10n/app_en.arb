@@ -53,8 +53,6 @@
   "tabCheckIn": "Check-in",
   "tabTrips": "Trips",
   "tabProfile": "Profile",
-  "homeEmpty": "Your plan and visits will appear here.",
-  "checkInEmpty": "You need a plan to check in.",
   "tripsEmpty": "No saved gyms yet.",
   "language": "Language",
   "theme": "Theme",
@@ -146,6 +144,98 @@
   "@distanceKm": {
     "placeholders": {
       "km": {
+        "type": "String"
+      }
+    }
+  },
+  "noPlan": "You have no active plan.",
+  "viewPlans": "View plans",
+  "plansTitle": "Plans",
+  "choosePlan": "Choose",
+  "currentPlan": "Current plan",
+  "noPlans": "No plans are available right now.",
+  "planSummary": "{visits} visits, valid {days} days",
+  "vatIncluded": "Includes 5% VAT",
+  "renewsAutomatically": "Renews automatically until you cancel",
+  "noAutoRenew": "Does not renew",
+  "upgradeNote": "You pay the full price now. A new term starts and your unused visits carry over.",
+  "continueToPay": "Continue to payment",
+  "cancel": "Cancel",
+  "testPayment": "Test payment",
+  "testPaymentNote": "No money moves. This stands in for the payment page.",
+  "payNow": "Pay",
+  "declinePayment": "Decline",
+  "paymentSuccess": "Your plan is active.",
+  "paymentFailed": "Payment was not completed.",
+  "paymentPending": "Your plan will activate once the payment is confirmed.",
+  "visitsLeft": "{count} visits left",
+  "endsOn": "Ends {date}",
+  "renewsOn": "Renews {date}",
+  "frozenUntil": "Frozen until {date}",
+  "mySubscription": "My subscription",
+  "changePlan": "Change plan",
+  "cancelRenewal": "Cancel renewal",
+  "cancelRenewalConfirm": "Your plan stays active until it ends and will not renew.",
+  "resumeRenewal": "Resume renewal",
+  "freezePlan": "Freeze plan",
+  "freezeNote": "Once a year, 7 to 30 days. Your end date moves back by the same number of days.",
+  "daysCount": "Days: {count}",
+  "confirm": "Confirm",
+  "invoices": "Invoices",
+  "noInvoices": "No invoices yet.",
+  "shareInvoice": "Share PDF",
+  "checkInSoon": "Your QR pass is coming soon.",
+  "errorPhoneRequired": "Verify your phone first.",
+  "errorProfileRequired": "Complete your profile first.",
+  "errorConsentRequired": "Accept the latest terms first.",
+  "errorPlanUnavailable": "This plan is no longer available.",
+  "errorPlanFrozen": "Your plan is frozen.",
+  "errorAlreadySubscribed": "You already have this plan.",
+  "errorNotUpgrade": "You can switch to this plan after your current one ends.",
+  "errorFreezeUsed": "You have already used your freeze this year.",
+  "errorFreezeNotAllowed": "This plan cannot be frozen.",
+  "errorNoActivePlan": "You have no active plan.",
+  "@planSummary": {
+    "placeholders": {
+      "visits": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "@visitsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@endsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@renewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@frozenUntil": {
+    "placeholders": {
+      "date": {
         "type": "String"
       }
     }

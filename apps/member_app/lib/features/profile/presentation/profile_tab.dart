@@ -1,5 +1,6 @@
 import 'package:auth_feature/auth_feature.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:localization/localization.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,6 +30,16 @@ class ProfileTab extends ConsumerWidget {
                 builder: (_) => const ProfileSetupScreen(),
               ),
             ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.card_membership),
+            title: Text(l.mySubscription),
+            onTap: () => context.push('/subscription'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.receipt_long),
+            title: Text(l.invoices),
+            onTap: () => context.push('/invoices'),
           ),
           ListTile(
             title: Text(l.language),

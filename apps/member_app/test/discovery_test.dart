@@ -8,6 +8,8 @@ import 'package:member_app/app.dart';
 import 'package:member_app/features/discovery/domain/location_service.dart';
 import 'package:member_app/features/discovery/presentation/providers.dart';
 
+import 'package:member_app/features/billing/providers.dart';
+
 import 'fakes.dart';
 
 class FakeLocation implements LocationService {
@@ -38,6 +40,7 @@ Future<ProviderContainer> explore(
         FakeAuth(const AuthUser(id: 'u1', phoneVerified: true)),
       ),
       profileRepositoryProvider.overrideWithValue(FakeProfiles()),
+      billingRepositoryProvider.overrideWithValue(FakeBilling()),
       gymRepositoryProvider.overrideWithValue(gyms),
       locationServiceProvider.overrideWithValue(FakeLocation(denied: denied)),
       mapsEnabledProvider.overrideWithValue(false),

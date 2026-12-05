@@ -416,18 +416,6 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get tabProfile;
 
-  /// No description provided for @homeEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Your plan and visits will appear here.'**
-  String get homeEmpty;
-
-  /// No description provided for @checkInEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'You need a plan to check in.'**
-  String get checkInEmpty;
-
   /// No description provided for @tripsEmpty.
   ///
   /// In en, this message translates to:
@@ -955,6 +943,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No gyms yet.'**
   String get noGymsYet;
+
+  /// No description provided for @noPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no active plan.'**
+  String get noPlan;
+
+  /// No description provided for @viewPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'View plans'**
+  String get viewPlans;
+
+  /// No description provided for @plansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plansTitle;
+
+  /// No description provided for @choosePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get choosePlan;
+
+  /// No description provided for @currentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get currentPlan;
+
+  /// No description provided for @noPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'No plans are available right now.'**
+  String get noPlans;
+
+  /// No description provided for @planSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{visits} visits, valid {days} days'**
+  String planSummary(String visits, String days);
+
+  /// No description provided for @vatIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes 5% VAT'**
+  String get vatIncluded;
+
+  /// No description provided for @renewsAutomatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews automatically until you cancel'**
+  String get renewsAutomatically;
+
+  /// No description provided for @noAutoRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not renew'**
+  String get noAutoRenew;
+
+  /// No description provided for @upgradeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay the full price now. A new term starts and your unused visits carry over.'**
+  String get upgradeNote;
+
+  /// No description provided for @continueToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to payment'**
+  String get continueToPay;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @testPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Test payment'**
+  String get testPayment;
+
+  /// No description provided for @testPaymentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No money moves. This stands in for the payment page.'**
+  String get testPaymentNote;
+
+  /// No description provided for @payNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get payNow;
+
+  /// No description provided for @declinePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get declinePayment;
+
+  /// No description provided for @paymentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is active.'**
+  String get paymentSuccess;
+
+  /// No description provided for @paymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment was not completed.'**
+  String get paymentFailed;
+
+  /// No description provided for @paymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan will activate once the payment is confirmed.'**
+  String get paymentPending;
+
+  /// No description provided for @visitsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} visits left'**
+  String visitsLeft(String count);
+
+  /// No description provided for @endsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}'**
+  String endsOn(String date);
+
+  /// No description provided for @renewsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews {date}'**
+  String renewsOn(String date);
+
+  /// No description provided for @frozenUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen until {date}'**
+  String frozenUntil(String date);
+
+  /// No description provided for @mySubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'My subscription'**
+  String get mySubscription;
+
+  /// No description provided for @changePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Change plan'**
+  String get changePlan;
+
+  /// No description provided for @cancelRenewal.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel renewal'**
+  String get cancelRenewal;
+
+  /// No description provided for @cancelRenewalConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan stays active until it ends and will not renew.'**
+  String get cancelRenewalConfirm;
+
+  /// No description provided for @resumeRenewal.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume renewal'**
+  String get resumeRenewal;
+
+  /// No description provided for @freezePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze plan'**
+  String get freezePlan;
+
+  /// No description provided for @freezeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a year, 7 to 30 days. Your end date moves back by the same number of days.'**
+  String get freezeNote;
+
+  /// No description provided for @daysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Days: {count}'**
+  String daysCount(String count);
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @invoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get invoices;
+
+  /// No description provided for @noInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices yet.'**
+  String get noInvoices;
+
+  /// No description provided for @shareInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get shareInvoice;
+
+  /// No description provided for @checkInSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Your QR pass is coming soon.'**
+  String get checkInSoon;
+
+  /// No description provided for @errorPhoneRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your phone first.'**
+  String get errorPhoneRequired;
+
+  /// No description provided for @errorProfileRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile first.'**
+  String get errorProfileRequired;
+
+  /// No description provided for @errorConsentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the latest terms first.'**
+  String get errorConsentRequired;
+
+  /// No description provided for @errorPlanUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is no longer available.'**
+  String get errorPlanUnavailable;
+
+  /// No description provided for @errorPlanFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is frozen.'**
+  String get errorPlanFrozen;
+
+  /// No description provided for @errorAlreadySubscribed.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have this plan.'**
+  String get errorAlreadySubscribed;
+
+  /// No description provided for @errorNotUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'You can switch to this plan after your current one ends.'**
+  String get errorNotUpgrade;
+
+  /// No description provided for @errorFreezeUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already used your freeze this year.'**
+  String get errorFreezeUsed;
+
+  /// No description provided for @errorFreezeNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan cannot be frozen.'**
+  String get errorFreezeNotAllowed;
+
+  /// No description provided for @errorNoActivePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no active plan.'**
+  String get errorNoActivePlan;
 }
 
 class _AppLocalizationsDelegate

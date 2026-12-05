@@ -173,12 +173,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabProfile => 'Profile';
 
   @override
-  String get homeEmpty => 'Your plan and visits will appear here.';
-
-  @override
-  String get checkInEmpty => 'You need a plan to check in.';
-
-  @override
   String get tripsEmpty => 'No saved gyms yet.';
 
   @override
@@ -445,4 +439,163 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noGymsYet => 'No gyms yet.';
+
+  @override
+  String get noPlan => 'You have no active plan.';
+
+  @override
+  String get viewPlans => 'View plans';
+
+  @override
+  String get plansTitle => 'Plans';
+
+  @override
+  String get choosePlan => 'Choose';
+
+  @override
+  String get currentPlan => 'Current plan';
+
+  @override
+  String get noPlans => 'No plans are available right now.';
+
+  @override
+  String planSummary(String visits, String days) {
+    return '$visits visits, valid $days days';
+  }
+
+  @override
+  String get vatIncluded => 'Includes 5% VAT';
+
+  @override
+  String get renewsAutomatically => 'Renews automatically until you cancel';
+
+  @override
+  String get noAutoRenew => 'Does not renew';
+
+  @override
+  String get upgradeNote =>
+      'You pay the full price now. A new term starts and your unused visits carry over.';
+
+  @override
+  String get continueToPay => 'Continue to payment';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get testPayment => 'Test payment';
+
+  @override
+  String get testPaymentNote =>
+      'No money moves. This stands in for the payment page.';
+
+  @override
+  String get payNow => 'Pay';
+
+  @override
+  String get declinePayment => 'Decline';
+
+  @override
+  String get paymentSuccess => 'Your plan is active.';
+
+  @override
+  String get paymentFailed => 'Payment was not completed.';
+
+  @override
+  String get paymentPending =>
+      'Your plan will activate once the payment is confirmed.';
+
+  @override
+  String visitsLeft(String count) {
+    return '$count visits left';
+  }
+
+  @override
+  String endsOn(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String renewsOn(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String frozenUntil(String date) {
+    return 'Frozen until $date';
+  }
+
+  @override
+  String get mySubscription => 'My subscription';
+
+  @override
+  String get changePlan => 'Change plan';
+
+  @override
+  String get cancelRenewal => 'Cancel renewal';
+
+  @override
+  String get cancelRenewalConfirm =>
+      'Your plan stays active until it ends and will not renew.';
+
+  @override
+  String get resumeRenewal => 'Resume renewal';
+
+  @override
+  String get freezePlan => 'Freeze plan';
+
+  @override
+  String get freezeNote =>
+      'Once a year, 7 to 30 days. Your end date moves back by the same number of days.';
+
+  @override
+  String daysCount(String count) {
+    return 'Days: $count';
+  }
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get invoices => 'Invoices';
+
+  @override
+  String get noInvoices => 'No invoices yet.';
+
+  @override
+  String get shareInvoice => 'Share PDF';
+
+  @override
+  String get checkInSoon => 'Your QR pass is coming soon.';
+
+  @override
+  String get errorPhoneRequired => 'Verify your phone first.';
+
+  @override
+  String get errorProfileRequired => 'Complete your profile first.';
+
+  @override
+  String get errorConsentRequired => 'Accept the latest terms first.';
+
+  @override
+  String get errorPlanUnavailable => 'This plan is no longer available.';
+
+  @override
+  String get errorPlanFrozen => 'Your plan is frozen.';
+
+  @override
+  String get errorAlreadySubscribed => 'You already have this plan.';
+
+  @override
+  String get errorNotUpgrade =>
+      'You can switch to this plan after your current one ends.';
+
+  @override
+  String get errorFreezeUsed => 'You have already used your freeze this year.';
+
+  @override
+  String get errorFreezeNotAllowed => 'This plan cannot be frozen.';
+
+  @override
+  String get errorNoActivePlan => 'You have no active plan.';
 }
