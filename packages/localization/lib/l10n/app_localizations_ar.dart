@@ -736,4 +736,179 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noGymAssigned => 'لا يوجد نادٍ معيّن لحسابك.';
+
+  @override
+  String get members => 'الأعضاء';
+
+  @override
+  String get payments => 'المدفوعات';
+
+  @override
+  String get payouts => 'مستحقات النوادي';
+
+  @override
+  String get plansAdmin => 'الباقات';
+
+  @override
+  String get fraudFlags => 'تنبيهات الاحتيال';
+
+  @override
+  String get ticketsTitle => 'طلبات الدعم';
+
+  @override
+  String get auditLog => 'سجل التدقيق';
+
+  @override
+  String get dashboard => 'لوحة المعلومات';
+
+  @override
+  String get gymProfile => 'النادي والقواعد';
+
+  @override
+  String get staffTitle => 'الموظفون';
+
+  @override
+  String get visitsTitle => 'الزيارات';
+
+  @override
+  String get nothingHere => 'لا يوجد شيء بعد.';
+
+  @override
+  String get searchMembers => 'ابحث بالاسم أو الهاتف';
+
+  @override
+  String get resetDevice => 'إعادة ضبط الهاتف';
+
+  @override
+  String get refundAction => 'استرداد';
+
+  @override
+  String get amountAed => 'المبلغ (درهم)';
+
+  @override
+  String get runPayouts => 'احتساب شهر';
+
+  @override
+  String get monthField => 'الشهر (YYYY-MM)';
+
+  @override
+  String get approvePayout => 'اعتماد الكشف';
+
+  @override
+  String get markPaid => 'تعليم كمدفوع';
+
+  @override
+  String get viewStatement => 'عرض الكشف';
+
+  @override
+  String get copyCsv => 'نسخ بصيغة CSV';
+
+  @override
+  String get copied => 'تم النسخ.';
+
+  @override
+  String get editAction => 'تعديل';
+
+  @override
+  String get priceAed => 'السعر (درهم)';
+
+  @override
+  String get visitsCount => 'عدد الزيارات';
+
+  @override
+  String get activate => 'تفعيل';
+
+  @override
+  String get deactivate => 'إيقاف';
+
+  @override
+  String get resolve => 'تمت المعالجة';
+
+  @override
+  String get startTicket => 'بدء المعالجة';
+
+  @override
+  String get closeTicket => 'إغلاق الطلب';
+
+  @override
+  String get done => 'تم.';
+
+  @override
+  String get todayCount => 'زيارات اليوم';
+
+  @override
+  String get monthCount => 'زيارات هذا الشهر';
+
+  @override
+  String get monthEarned => 'المستحق هذا الشهر';
+
+  @override
+  String get openingDaily => 'ساعات العمل (يوميًا)';
+
+  @override
+  String get addBlackout => 'حظر تاريخ';
+
+  @override
+  String get addCapacity => 'السعة في الساعة';
+
+  @override
+  String get addWomenSlot => 'ساعات للسيدات';
+
+  @override
+  String get addMenSlot => 'ساعات للرجال';
+
+  @override
+  String get dateField => 'التاريخ (YYYY-MM-DD)';
+
+  @override
+  String get capacityField => 'عمليات الدخول في الساعة';
+
+  @override
+  String get removeAction => 'إزالة';
+
+  @override
+  String get addStaffAction => 'إضافة موظف';
+
+  @override
+  String get support => 'المساعدة والدعم';
+
+  @override
+  String get newTicket => 'رسالة جديدة';
+
+  @override
+  String get reportRefused => 'مُنعت من الدخول';
+
+  @override
+  String get describeProblem => 'ماذا حدث؟';
+
+  @override
+  String get noTickets => 'لا توجد رسائل بعد.';
+
+  @override
+  String get ticketOpen => 'مفتوح';
+
+  @override
+  String get ticketInProgress => 'قيد المعالجة';
+
+  @override
+  String get ticketClosed => 'مغلق';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteWarning =>
+      'لا يمكن التراجع عن هذا. تنتهي باقتك الآن وتُفقد الزيارات غير المستخدمة. تُمحى بياناتك الشخصية. تُحفظ سجلات الدفع والزيارات حسب متطلبات القانون.';
+
+  @override
+  String get deletePermanently => 'حذف نهائي';
+
+  @override
+  String get errorBadStatus => 'الكشف غير جاهز لهذه الخطوة.';
+
+  @override
+  String get errorPeriodOpen => 'لم ينتهِ ذلك الشهر بعد.';
+
+  @override
+  String get errorLastAdmin => 'لا يمكن حذف المسؤول الوحيد.';
 }

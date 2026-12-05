@@ -452,7 +452,7 @@
   },
 
   // The gateway calls this without a user token; the function verifies its signature.
-  "functions": { "payment_webhook": { "verify_jwt": false } },
+  "functions": { "payment_webhook": { "verify_jwt": false }, "run_payouts": { "verify_jwt": false } },
 
   "edge_runtime": {
     "enabled": true,

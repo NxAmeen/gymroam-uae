@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import type { Deps, Reply } from './billing.ts';
 import type { CheckinDeps } from './checkin.ts';
+import type { DeletionDeps } from './operations.ts';
 import { MockProvider } from './payments.ts';
 
 const PHOTO_BUCKET = 'profile-photos';
@@ -65,4 +66,32 @@ export function checkinDeps(): CheckinDeps {
       return data?.signedUrl ?? null;
     },
   };
+}
+
+export function deletionDeps(): DeletionDeps {
+  const client = admin();
+  const check = ({ error }: { error: unknown }) => {
+    if (error) throw error;
+  };
+  return {
+    async eraseData(userId) {
+      check(await client.rpc('delete_account', { p_user: userId }));
+    },
+    async removePhotos(userId) {
+      const bucket = client.storage.from(PHOTO_BUCKET);
+      const { data, error } = await bucket.list(userId);
+      if (error) throw error;
+      if (data.length) check(await bucket.remove(data.map((file) => `${userId}/${file.name}`)));
+    },
+    async closeSignIn(userId) {
+      // Soft delete: Supabase scrubs the sign-in details but keeps the row that records point to.
+      check(await client.auth.admin.deleteUser(userId, true));
+    },
+  };
+}
+
+export async function runPayouts(period: string): Promise<number> {
+  const { data, error } = await admin().rpc('run_payouts', { p_period: period });
+  if (error) throw error;
+  return data;
 }

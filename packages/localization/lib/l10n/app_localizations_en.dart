@@ -741,4 +741,179 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noGymAssigned => 'No gym is assigned to your account.';
+
+  @override
+  String get members => 'Members';
+
+  @override
+  String get payments => 'Payments';
+
+  @override
+  String get payouts => 'Payouts';
+
+  @override
+  String get plansAdmin => 'Plans';
+
+  @override
+  String get fraudFlags => 'Fraud flags';
+
+  @override
+  String get ticketsTitle => 'Tickets';
+
+  @override
+  String get auditLog => 'Audit log';
+
+  @override
+  String get dashboard => 'Dashboard';
+
+  @override
+  String get gymProfile => 'Gym and rules';
+
+  @override
+  String get staffTitle => 'Staff';
+
+  @override
+  String get visitsTitle => 'Visits';
+
+  @override
+  String get nothingHere => 'Nothing here yet.';
+
+  @override
+  String get searchMembers => 'Search by name or phone';
+
+  @override
+  String get resetDevice => 'Reset phone';
+
+  @override
+  String get refundAction => 'Refund';
+
+  @override
+  String get amountAed => 'Amount (AED)';
+
+  @override
+  String get runPayouts => 'Calculate a month';
+
+  @override
+  String get monthField => 'Month (YYYY-MM)';
+
+  @override
+  String get approvePayout => 'Approve statement';
+
+  @override
+  String get markPaid => 'Mark paid';
+
+  @override
+  String get viewStatement => 'View statement';
+
+  @override
+  String get copyCsv => 'Copy as CSV';
+
+  @override
+  String get copied => 'Copied.';
+
+  @override
+  String get editAction => 'Edit';
+
+  @override
+  String get priceAed => 'Price (AED)';
+
+  @override
+  String get visitsCount => 'Visits';
+
+  @override
+  String get activate => 'Activate';
+
+  @override
+  String get deactivate => 'Deactivate';
+
+  @override
+  String get resolve => 'Resolve';
+
+  @override
+  String get startTicket => 'Start work';
+
+  @override
+  String get closeTicket => 'Close ticket';
+
+  @override
+  String get done => 'Done.';
+
+  @override
+  String get todayCount => 'Visits today';
+
+  @override
+  String get monthCount => 'Visits this month';
+
+  @override
+  String get monthEarned => 'Earned this month';
+
+  @override
+  String get openingDaily => 'Opening hours (every day)';
+
+  @override
+  String get addBlackout => 'Block a date';
+
+  @override
+  String get addCapacity => 'Hourly capacity';
+
+  @override
+  String get addWomenSlot => 'Women-only hours';
+
+  @override
+  String get addMenSlot => 'Men-only hours';
+
+  @override
+  String get dateField => 'Date (YYYY-MM-DD)';
+
+  @override
+  String get capacityField => 'Check-ins per hour';
+
+  @override
+  String get removeAction => 'Remove';
+
+  @override
+  String get addStaffAction => 'Add staff';
+
+  @override
+  String get support => 'Help and support';
+
+  @override
+  String get newTicket => 'New message';
+
+  @override
+  String get reportRefused => 'I was refused entry';
+
+  @override
+  String get describeProblem => 'What happened?';
+
+  @override
+  String get noTickets => 'No messages yet.';
+
+  @override
+  String get ticketOpen => 'Open';
+
+  @override
+  String get ticketInProgress => 'In progress';
+
+  @override
+  String get ticketClosed => 'Closed';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteWarning =>
+      'This cannot be undone. Your plan ends now and unused visits are lost. Your personal details are erased. Payment and visit records are kept as the law requires.';
+
+  @override
+  String get deletePermanently => 'Delete permanently';
+
+  @override
+  String get errorBadStatus => 'The statement is not ready for that step.';
+
+  @override
+  String get errorPeriodOpen => 'That month has not finished.';
+
+  @override
+  String get errorLastAdmin => 'The only administrator cannot be deleted.';
 }

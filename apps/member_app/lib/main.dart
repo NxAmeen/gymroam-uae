@@ -6,6 +6,7 @@ import 'app.dart';
 import 'features/billing/providers.dart';
 import 'features/checkin/providers.dart';
 import 'features/discovery/presentation/providers.dart';
+import 'features/support/providers.dart';
 
 Future<void> main() => runGymRoamApp(
   app: const MemberApp(),
@@ -16,6 +17,9 @@ Future<void> main() => runGymRoamApp(
     ),
     checkinRepositoryProvider.overrideWithValue(
       SupabaseCheckinRepository(client),
+    ),
+    supportRepositoryProvider.overrideWithValue(
+      SupabaseSupportRepository(client),
     ),
     gymRepositoryProvider.overrideWithValue(SupabaseGymRepository(client)),
   ],

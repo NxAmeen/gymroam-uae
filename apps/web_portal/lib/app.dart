@@ -6,7 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:localization/localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'features/gyms/gyms_screen.dart';
+import 'features/portal/admin.dart';
+import 'features/portal/manager.dart';
 
 /// The area each role lands in.
 const areas = {
@@ -23,7 +24,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, _) => RoleGate(
           allowed: {role},
           builder: (_) {
-            if (role == UserRole.platformAdmin) return const GymsScreen();
+            if (role == UserRole.platformAdmin) return const AdminScreen();
+            if (role == UserRole.gymManager) return const ManagerScreen();
             final l = AppLocalizations.of(context);
             return Scaffold(
               appBar: AppBar(

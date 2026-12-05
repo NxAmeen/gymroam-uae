@@ -1501,6 +1501,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No gym is assigned to your account.'**
   String get noGymAssigned;
+
+  /// No description provided for @members.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get members;
+
+  /// No description provided for @payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get payments;
+
+  /// No description provided for @payouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get payouts;
+
+  /// No description provided for @plansAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plansAdmin;
+
+  /// No description provided for @fraudFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'Fraud flags'**
+  String get fraudFlags;
+
+  /// No description provided for @ticketsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets'**
+  String get ticketsTitle;
+
+  /// No description provided for @auditLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get auditLog;
+
+  /// No description provided for @dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboard;
+
+  /// No description provided for @gymProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym and rules'**
+  String get gymProfile;
+
+  /// No description provided for @staffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get staffTitle;
+
+  /// No description provided for @visitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get visitsTitle;
+
+  /// No description provided for @nothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get nothingHere;
+
+  /// No description provided for @searchMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or phone'**
+  String get searchMembers;
+
+  /// No description provided for @resetDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset phone'**
+  String get resetDevice;
+
+  /// No description provided for @refundAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get refundAction;
+
+  /// No description provided for @amountAed.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (AED)'**
+  String get amountAed;
+
+  /// No description provided for @runPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate a month'**
+  String get runPayouts;
+
+  /// No description provided for @monthField.
+  ///
+  /// In en, this message translates to:
+  /// **'Month (YYYY-MM)'**
+  String get monthField;
+
+  /// No description provided for @approvePayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve statement'**
+  String get approvePayout;
+
+  /// No description provided for @markPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get markPaid;
+
+  /// No description provided for @viewStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'View statement'**
+  String get viewStatement;
+
+  /// No description provided for @copyCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as CSV'**
+  String get copyCsv;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get copied;
+
+  /// No description provided for @editAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editAction;
+
+  /// No description provided for @priceAed.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (AED)'**
+  String get priceAed;
+
+  /// No description provided for @visitsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get visitsCount;
+
+  /// No description provided for @activate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate'**
+  String get activate;
+
+  /// No description provided for @deactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate'**
+  String get deactivate;
+
+  /// No description provided for @resolve.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve'**
+  String get resolve;
+
+  /// No description provided for @startTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Start work'**
+  String get startTicket;
+
+  /// No description provided for @closeTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Close ticket'**
+  String get closeTicket;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done.'**
+  String get done;
+
+  /// No description provided for @todayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits today'**
+  String get todayCount;
+
+  /// No description provided for @monthCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits this month'**
+  String get monthCount;
+
+  /// No description provided for @monthEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned this month'**
+  String get monthEarned;
+
+  /// No description provided for @openingDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours (every day)'**
+  String get openingDaily;
+
+  /// No description provided for @addBlackout.
+  ///
+  /// In en, this message translates to:
+  /// **'Block a date'**
+  String get addBlackout;
+
+  /// No description provided for @addCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly capacity'**
+  String get addCapacity;
+
+  /// No description provided for @addWomenSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Women-only hours'**
+  String get addWomenSlot;
+
+  /// No description provided for @addMenSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Men-only hours'**
+  String get addMenSlot;
+
+  /// No description provided for @dateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Date (YYYY-MM-DD)'**
+  String get dateField;
+
+  /// No description provided for @capacityField.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins per hour'**
+  String get capacityField;
+
+  /// No description provided for @removeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeAction;
+
+  /// No description provided for @addStaffAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add staff'**
+  String get addStaffAction;
+
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and support'**
+  String get support;
+
+  /// No description provided for @newTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'New message'**
+  String get newTicket;
+
+  /// No description provided for @reportRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'I was refused entry'**
+  String get reportRefused;
+
+  /// No description provided for @describeProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?'**
+  String get describeProblem;
+
+  /// No description provided for @noTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet.'**
+  String get noTickets;
+
+  /// No description provided for @ticketOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get ticketOpen;
+
+  /// No description provided for @ticketInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get ticketInProgress;
+
+  /// No description provided for @ticketClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get ticketClosed;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone. Your plan ends now and unused visits are lost. Your personal details are erased. Payment and visit records are kept as the law requires.'**
+  String get deleteWarning;
+
+  /// No description provided for @deletePermanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently'**
+  String get deletePermanently;
+
+  /// No description provided for @errorBadStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'The statement is not ready for that step.'**
+  String get errorBadStatus;
+
+  /// No description provided for @errorPeriodOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'That month has not finished.'**
+  String get errorPeriodOpen;
+
+  /// No description provided for @errorLastAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'The only administrator cannot be deleted.'**
+  String get errorLastAdmin;
 }
 
 class _AppLocalizationsDelegate

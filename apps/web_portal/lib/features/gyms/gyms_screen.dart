@@ -11,7 +11,10 @@ import 'gym_form.dart';
 import 'providers.dart';
 
 class GymsScreen extends ConsumerWidget {
-  const GymsScreen({super.key});
+  const GymsScreen({super.key, this.drawer});
+
+  /// The portal menu, when shown as one of the admin sections.
+  final Widget? drawer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,6 +54,7 @@ class GymsScreen extends ConsumerWidget {
     });
 
     return Scaffold(
+      drawer: drawer,
       appBar: AppBar(
         title: Text('${l.portalAdmin} · ${l.gyms}'),
         actions: const [SignOutButton()],

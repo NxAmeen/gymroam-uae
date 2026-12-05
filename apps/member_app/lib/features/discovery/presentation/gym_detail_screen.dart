@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:localization/localization.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/ticket_form.dart';
 import 'providers.dart';
 
 Uri directionsUri(Gym gym, TargetPlatform platform) =>
@@ -98,6 +99,13 @@ class GymDetailScreen extends ConsumerWidget {
           label: Text(l.directions),
           onPressed: () => ref.read(openLinkProvider)(
             directionsUri(gym, defaultTargetPlatform),
+          ),
+        ),
+        TextButton.icon(
+          icon: const Icon(Icons.report_outlined),
+          label: Text(l.reportRefused),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => TicketForm(gymId: gym.id)),
           ),
         ),
         const SizedBox(height: 16),

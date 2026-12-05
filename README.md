@@ -89,3 +89,11 @@ Set `CHECKIN_TOKEN_SECRET` (a long random string) in `supabase/functions/.env` b
 
 Gym staff are linked in the `gym_staff` table. Push messages are queued in `notifications` but not
 sent yet: sending needs a Firebase project.
+
+## Operations
+
+- Admins and gym managers use `web_portal`. Create the first admin by setting `profiles.role = 'platform_admin'` in SQL.
+- Payouts: admins calculate a finished month in the portal. To schedule it, call `run_payouts` monthly with the
+  `x-cron-secret` header. Approved statements are never recalculated. Paying gyms happens outside the app.
+- Account deletion: `delete_account` erases personal data at once and keeps payment, invoice and visit records.
+  A lawyer must confirm what has to be kept and for how long.

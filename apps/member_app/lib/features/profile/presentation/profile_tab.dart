@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:localization/localization.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/delete_account_screen.dart';
+import '../../support/support_screen.dart';
 import 'profile_form.dart';
 
 class ProfileTab extends ConsumerWidget {
@@ -69,6 +71,22 @@ class ProfileTab extends ConsumerWidget {
                 ],
                 onChanged: (mode) =>
                     ref.read(themeModeProvider.notifier).set(mode!),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.support_agent),
+              title: Text(l.support),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const SupportScreen()),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.delete_forever_outlined),
+              title: Text(l.deleteAccount),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const DeleteAccountScreen(),
+                ),
               ),
             ),
             ListTile(
