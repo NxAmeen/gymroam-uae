@@ -108,6 +108,12 @@ abstract interface class CheckinRepository {
     required String deviceId,
     required String platform,
   });
+
+  /// Tells the server where to send push messages for this phone.
+  Future<void> registerPushToken({
+    required String deviceId,
+    required String token,
+  });
   Future<List<ManualRequest>> manualRequests();
   Future<void> answerManualRequest(String id, {required bool accept});
   Future<List<Visit>> history();

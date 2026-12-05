@@ -294,5 +294,6 @@
   "errorLastAdmin": "لا يمكن حذف المسؤول الوحيد.",
   "lockedFields": "تواصل مع الدعم لتغيير تاريخ الميلاد أو الجنس.",
   "correctIdentity": "تصحيح الجنس وتاريخ الميلاد",
-  "genderCode": "الجنس (female أو male)"
+  "genderCode": "الجنس (female أو male)",
+  "mapAttribution": "© مساهمو OpenStreetMap"
 }

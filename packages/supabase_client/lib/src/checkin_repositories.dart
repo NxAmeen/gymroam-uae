@@ -49,6 +49,17 @@ class SupabaseCheckinRepository implements CheckinRepository {
   });
 
   @override
+  Future<void> registerPushToken({
+    required String deviceId,
+    required String token,
+  }) => _invoke(_client, 'issue_checkin_token', {
+    'action': 'register_push',
+    'device_id': deviceId,
+    'platform': '',
+    'push_token': token,
+  });
+
+  @override
   Future<List<ManualRequest>> manualRequests() => guard(() async {
     final rows = await _client
         .from('manual_requests')

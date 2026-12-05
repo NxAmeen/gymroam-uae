@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:design_system/design_system.dart';
 import 'package:domain_models/domain_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart' show LatLng;
+import 'package:latlong2/latlong.dart';
 import 'package:localization/localization.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -165,12 +165,6 @@ class _ExploreState extends ConsumerState<ExploreScreen> {
 
   Widget _results(AppLocalizations l, GymFilter filter, List<Gym> gyms) {
     if (_map) {
-      if (!ref.watch(mapsEnabledProvider)) {
-        return StateView.empty(
-          message: l.mapNotConfigured,
-          icon: Icons.map_outlined,
-        );
-      }
       return GymMap(
         gyms: gyms,
         centre: filter.lat == null ? null : LatLng(filter.lat!, filter.lng!),

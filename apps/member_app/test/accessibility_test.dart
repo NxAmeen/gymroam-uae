@@ -53,7 +53,6 @@ Future<ProviderContainer> start(
       platformNameProvider.overrideWithValue('android'),
       brightnessProvider.overrideWithValue((_) async {}),
       locationServiceProvider.overrideWithValue(NoLocation()),
-      mapsEnabledProvider.overrideWithValue(false),
     ],
   );
   addTearDown(container.dispose);

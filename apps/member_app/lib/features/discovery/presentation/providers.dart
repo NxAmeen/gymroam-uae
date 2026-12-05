@@ -13,10 +13,6 @@ final locationServiceProvider = Provider<LocationService>(
   (ref) => DeviceLocationService(),
 );
 
-/// True only when a Maps key was supplied to the native build.
-final mapsEnabledProvider = Provider<bool>(
-  (ref) => const bool.fromEnvironment('MAPS_ENABLED'),
-);
 final openLinkProvider = Provider<Future<void> Function(Uri)>(
   (ref) => (uri) async {
     await launchUrl(uri, mode: LaunchMode.externalApplication);

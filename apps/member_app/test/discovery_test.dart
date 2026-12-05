@@ -2,6 +2,7 @@ import 'package:auth_feature/auth_feature.dart';
 import 'package:core/core.dart';
 import 'package:domain_models/domain_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:member_app/app.dart';
@@ -43,7 +44,6 @@ Future<ProviderContainer> explore(
       billingRepositoryProvider.overrideWithValue(FakeBilling()),
       gymRepositoryProvider.overrideWithValue(gyms),
       locationServiceProvider.overrideWithValue(FakeLocation(denied: denied)),
-      mapsEnabledProvider.overrideWithValue(false),
       openLinkProvider.overrideWithValue((uri) async => opened.add(uri)),
     ],
   );
@@ -121,14 +121,12 @@ void main() {
     expect(find.text('Falcon Fitness'), findsOneWidget);
   });
 
-  testWidgets('map without a key says so', (tester) async {
+  testWidgets('map shows the gyms and attributes the tiles', (tester) async {
     await explore(tester, FakeGyms());
     await tester.tap(find.byTooltip('Map'));
-    await tester.pumpAndSettle();
-    expect(
-      find.text('The map is not set up yet. Use the list.'),
-      findsOneWidget,
-    );
+    await tester.pump();
+    expect(find.byType(FlutterMap), findsOneWidget);
+    expect(find.text('© OpenStreetMap contributors'), findsOneWidget);
   });
 
   testWidgets('detail shows hours and rules, directions and saving', (

@@ -39,6 +39,11 @@ class FakeCheckin implements CheckinRepository {
     required String platform,
   }) async => otherPhone = false;
   @override
+  Future<void> registerPushToken({
+    required String deviceId,
+    required String token,
+  }) async {}
+  @override
   Future<List<ManualRequest>> manualRequests() async => const [];
   @override
   Future<void> answerManualRequest(String id, {required bool accept}) async {}

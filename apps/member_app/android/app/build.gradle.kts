@@ -15,8 +15,6 @@ android {
     }
 
     defaultConfig {
-        // Set MAPS_API_KEY in the environment; it is never committed.
-        manifestPlaceholders["MAPS_API_KEY"] = System.getenv("MAPS_API_KEY") ?: ""
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "ae.gymroam.member_app"
         // You can update the following values to match your application needs.

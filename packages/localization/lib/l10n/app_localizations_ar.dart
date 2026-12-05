@@ -920,4 +920,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get genderCode => 'الجنس (female أو male)';
+
+  @override
+  String get mapAttribution => '© مساهمو OpenStreetMap';
 }

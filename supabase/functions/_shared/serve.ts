@@ -2,6 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import type { Deps, Reply } from './billing.ts';
 import type { CheckinDeps } from './checkin.ts';
 import type { DeletionDeps } from './operations.ts';
+import { accessToken, DispatchDeps, PushMessage, sendOne, ServiceAccount } from './fcm.ts';
 import { MockProvider } from './payments.ts';
 
 const PHOTO_BUCKET = 'profile-photos';
@@ -94,4 +95,39 @@ export async function runPayouts(period: string): Promise<number> {
   const { data, error } = await admin().rpc('run_payouts', { p_period: period });
   if (error) throw error;
   return data;
+}
+
+/** Google's service account key, from the FCM_SERVICE_ACCOUNT_JSON secret. */
+export function pushDeps(): DispatchDeps {
+  const client = admin();
+  const raw = Deno.env.get('FCM_SERVICE_ACCOUNT_JSON');
+  let account: ServiceAccount | null = null;
+  let token: Promise<string> | null = null;
+  const sendWith = async (message: PushMessage) => {
+    if (!raw) throw new Error('FCM_SERVICE_ACCOUNT_JSON is not set');
+    account ??= JSON.parse(raw) as ServiceAccount;
+    token ??= accessToken(account);
+    return sendOne(account.project_id, await token, message);
+  };
+  return {
+    async queue(limit) {
+      const { data, error } = await client.rpc('push_queue', { p_limit: limit });
+      if (error) throw error;
+      return (data ?? []).map((row: Record<string, unknown>) => ({
+        id: row.id as string,
+        template: row.template as string,
+        data: (row.data ?? {}) as Record<string, unknown>,
+        push_token: row.push_token as string,
+      }));
+    },
+    async markSent(ids) {
+      const { error } = await client.rpc('mark_notifications_sent', { p_ids: ids });
+      if (error) throw error;
+    },
+    async clearToken(pushToken) {
+      const { error } = await client.rpc('clear_push_token', { p_token: pushToken });
+      if (error) throw error;
+    },
+    send: sendWith,
+  };
 }

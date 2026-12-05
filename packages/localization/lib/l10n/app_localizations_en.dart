@@ -926,4 +926,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get genderCode => 'Gender (female or male)';
+
+  @override
+  String get mapAttribution => '© OpenStreetMap contributors';
 }

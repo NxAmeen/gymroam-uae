@@ -37,6 +37,11 @@ export function issueToken(userId: string, input: Row, deps: CheckinDeps): Promi
       p_hash: await sha256(input.device_id),
       p_platform: String(input.platform ?? '').slice(0, 20),
     };
+    if (input.action === 'register_push') {
+      if (typeof input.push_token !== 'string') return fail(400, 'INVALID_INPUT');
+      await deps.call('set_push_token', { p_user: userId, p_hash: device.p_hash, p_token: input.push_token });
+      return ok();
+    }
     if (input.action === 'bind_device') {
       await deps.call('bind_device', device);
       return ok();

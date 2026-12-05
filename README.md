@@ -49,10 +49,7 @@ An Android emulator reaches your computer at `10.0.2.2`, not `127.0.0.1`; local
 
 ## Maps
 
-Without a key the gym list works and the map says it is not set up. To turn it
-on, set the `MAPS_API_KEY` environment variable for the native build (on iOS,
-add it as a build setting) and pass `--dart-define=MAPS_ENABLED=true`. Restrict
-the key to the app's package name and bundle ID.
+The map uses OpenStreetMap: free, no key. Its attribution is shown on the map.
 
 ## Payments (mock only)
 
@@ -78,6 +75,7 @@ cd packages/localization && flutter gen-l10n
 ## Not set up yet
 
 - Google and Apple sign-in need client IDs and secrets in the Supabase project.
+- Push notifications: see `docs/free-setup.md` (Firebase, free).
 - SMS delivery needs a provider.
 - Terms, privacy and waiver texts are placeholders for a lawyer to replace.
 

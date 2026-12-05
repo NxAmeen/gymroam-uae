@@ -353,5 +353,6 @@
   "errorLastAdmin": "The only administrator cannot be deleted.",
   "lockedFields": "Contact support to change your date of birth or gender.",
   "correctIdentity": "Correct gender and birth date",
-  "genderCode": "Gender (female or male)"
+  "genderCode": "Gender (female or male)",
+  "mapAttribution": "© OpenStreetMap contributors"
 }

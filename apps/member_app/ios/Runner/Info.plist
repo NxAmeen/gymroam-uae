@@ -77,8 +77,6 @@
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Show gyms near you and confirm you are at the gym when you check in.</string>
-	<key>GMSApiKey</key>
-	<string>$(MAPS_API_KEY)</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose the photo gym staff use to recognise you.</string>
 </dict>
