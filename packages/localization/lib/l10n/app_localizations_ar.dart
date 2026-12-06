@@ -923,4 +923,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapAttribution => '© مساهمو OpenStreetMap';
+
+  @override
+  String get findGym => 'ابحث عن نادٍ';
+
+  @override
+  String get orContinueWith => 'أو تابع باستخدام';
+
+  @override
+  String get welcomeBack => 'أهلاً بعودتك';
+
+  @override
+  String get signInSubtitle => 'تمرّن في نوادٍ في أنحاء الإمارات ببطاقة واحدة.';
 }

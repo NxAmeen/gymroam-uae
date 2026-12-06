@@ -1873,6 +1873,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'© OpenStreetMap contributors'**
   String get mapAttribution;
+
+  /// No description provided for @findGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a gym'**
+  String get findGym;
+
+  /// No description provided for @orContinueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'or continue with'**
+  String get orContinueWith;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get welcomeBack;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train at gyms across the UAE with one pass.'**
+  String get signInSubtitle;
 }
 
 class _AppLocalizationsDelegate

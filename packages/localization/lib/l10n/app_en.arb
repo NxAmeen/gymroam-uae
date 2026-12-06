@@ -354,5 +354,9 @@
   "lockedFields": "Contact support to change your date of birth or gender.",
   "correctIdentity": "Correct gender and birth date",
   "genderCode": "Gender (female or male)",
-  "mapAttribution": "© OpenStreetMap contributors"
+  "mapAttribution": "© OpenStreetMap contributors",
+  "findGym": "Find a gym",
+  "orContinueWith": "or continue with",
+  "welcomeBack": "Welcome back",
+  "signInSubtitle": "Train at gyms across the UAE with one pass."
 }

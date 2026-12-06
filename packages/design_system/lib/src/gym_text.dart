@@ -1,5 +1,19 @@
 import 'package:domain_models/domain_models.dart';
 import 'package:localization/localization.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart' show IconData;
+
+IconData amenityIcon(String code) => switch (code) {
+  'weights' => LucideIcons.dumbbell,
+  'cardio' => LucideIcons.heartPulse,
+  'classes' => LucideIcons.users,
+  'showers' => LucideIcons.showerHead,
+  'parking' => LucideIcons.circleParking,
+  'pool' => LucideIcons.waves,
+  'sauna' => LucideIcons.thermometerSun,
+  'prayer_room' => LucideIcons.moonStar,
+  _ => LucideIcons.sparkles,
+};
 
 String emirateName(AppLocalizations l, Emirate e) => switch (e) {
   Emirate.abuDhabi => l.abuDhabi,

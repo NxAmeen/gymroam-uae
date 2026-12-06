@@ -31,17 +31,18 @@ class _FormPage extends StatelessWidget {
     required this.title,
     required this.formKey,
     required this.children,
+    this.subtitle,
     this.message,
   });
 
   final String title;
+  final String? subtitle;
   final GlobalKey<FormState> formKey;
   final List<Widget> children;
   final String? message;
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(title)),
     body: SafeArea(
       child: Center(
         child: SingleChildScrollView(
@@ -54,6 +55,34 @@ class _FormPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: 12,
                 children: [
+                  Reveal(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 8,
+                      children: [
+                        const BrandMark(size: 60),
+                        const SizedBox(height: 8),
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            title,
+                            style: Theme.of(context).textTheme.headlineSmall,
+                          ),
+                        ),
+                        if (subtitle != null)
+                          Text(
+                            subtitle!,
+                            style: Theme.of(context).textTheme.bodyLarge
+                                ?.copyWith(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
+                                ),
+                          ),
+                        const SizedBox(height: 12),
+                      ],
+                    ),
+                  ),
                   ...children,
                   if (message != null)
                     Semantics(
@@ -123,7 +152,8 @@ class _SignInState extends ConsumerState<SignInScreen> with _Submit {
     final l = AppLocalizations.of(context);
     final auth = ref.read(authRepositoryProvider);
     return _FormPage(
-      title: l.signIn,
+      title: l.welcomeBack,
+      subtitle: l.signInSubtitle,
       formKey: _form,
       message: message,
       children: [
@@ -132,7 +162,10 @@ class _SignInState extends ConsumerState<SignInScreen> with _Submit {
           controller: _email,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.email],
-          decoration: InputDecoration(labelText: l.email),
+          decoration: InputDecoration(
+            labelText: l.email,
+            prefixIcon: const Icon(LucideIcons.mail, size: 20),
+          ),
           validator: (v) => (v ?? '').contains('@') ? null : l.invalidEmail,
         ),
         TextFormField(
@@ -140,7 +173,10 @@ class _SignInState extends ConsumerState<SignInScreen> with _Submit {
           controller: _password,
           obscureText: true,
           autofillHints: const [AutofillHints.password],
-          decoration: InputDecoration(labelText: l.password),
+          decoration: InputDecoration(
+            labelText: l.password,
+            prefixIcon: const Icon(LucideIcons.lock, size: 20),
+          ),
           validator: (v) => (v ?? '').length >= 8 ? null : l.passwordTooShort,
         ),
         FilledButton(
@@ -153,10 +189,28 @@ class _SignInState extends ConsumerState<SignInScreen> with _Submit {
             onPressed: busy ? null : () => _submitEmail(true),
             child: Text(l.signUp),
           ),
+        if (widget.onPhone != null || widget.showSocial)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              spacing: 12,
+              children: [
+                const Expanded(child: Divider()),
+                Text(
+                  l.orContinueWith,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const Expanded(child: Divider()),
+              ],
+            ),
+          ),
         if (widget.onPhone != null)
-          OutlinedButton(
+          OutlinedButton.icon(
+            icon: const Icon(LucideIcons.phone, size: 18),
             onPressed: widget.onPhone,
-            child: Text(l.continueWithPhone),
+            label: Text(l.continueWithPhone),
           ),
         if (widget.showSocial) ...[
           OutlinedButton(
@@ -217,7 +271,10 @@ class _PhoneState extends ConsumerState<PhoneScreen> with _Submit {
           controller: _phone,
           keyboardType: TextInputType.phone,
           textDirection: TextDirection.ltr,
-          decoration: InputDecoration(labelText: l.phoneNumber),
+          decoration: InputDecoration(
+            labelText: l.phoneNumber,
+            prefixIcon: const Icon(LucideIcons.phone, size: 20),
+          ),
           validator: (v) => RegExp(r'^\+[1-9]\d{7,14}$').hasMatch(v ?? '')
               ? null
               : l.invalidPhone,

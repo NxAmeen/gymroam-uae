@@ -65,7 +65,7 @@ class _ExploreState extends ConsumerState<ExploreScreen> {
         actions: [
           IconButton(
             tooltip: _map ? l.listView : l.mapView,
-            icon: Icon(_map ? Icons.list : Icons.map_outlined),
+            icon: Icon(_map ? LucideIcons.layoutList : LucideIcons.map),
             onPressed: () => setState(() => _map = !_map),
           ),
         ],
@@ -82,6 +82,7 @@ class _ExploreState extends ConsumerState<ExploreScreen> {
               ),
               child: SingleChildScrollView(
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -91,7 +92,7 @@ class _ExploreState extends ConsumerState<ExploreScreen> {
                         textInputAction: TextInputAction.search,
                         decoration: InputDecoration(
                           hintText: l.searchHint,
-                          prefixIcon: const Icon(Icons.search),
+                          prefixIcon: const Icon(LucideIcons.search, size: 20),
                         ),
                         onChanged: (text) {
                           _debounce?.cancel();
@@ -102,33 +103,21 @@ class _ExploreState extends ConsumerState<ExploreScreen> {
                         },
                       ),
                     ),
+                    // Wraps, so every filter stays in view on a narrow phone.
                     Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16,
-                        vertical: 4,
+                        vertical: 8,
                       ),
                       child: Wrap(
                         spacing: 8,
+                        runSpacing: 4,
                         children: [
-                          FilterChip(
-                            label: Text(l.nearMe),
-                            selected: filter.lat != null,
-                            onSelected: _toggleNearMe,
-                          ),
-                          FilterChip(
-                            label: Text(l.openNow),
-                            selected: filter.openNow,
-                            onSelected: (v) =>
-                                _set(_filter.copyWith(openNow: v)),
-                          ),
-                          FilterChip(
-                            label: Text(l.womenOnly),
-                            selected: filter.womenOnly,
-                            onSelected: (v) =>
-                                _set(_filter.copyWith(womenOnly: v)),
-                          ),
                           ActionChip(
-                            avatar: const Icon(Icons.tune),
+                            avatar: const Icon(
+                              LucideIcons.slidersHorizontal,
+                              size: 16,
+                            ),
                             label: Text(l.filters),
                             onPressed: () async {
                               final next = await showFilterSheet(
@@ -137,6 +126,26 @@ class _ExploreState extends ConsumerState<ExploreScreen> {
                               );
                               if (next != null) _set(next);
                             },
+                          ),
+                          FilterChip(
+                            avatar: const Icon(LucideIcons.locateFixed, size: 16),
+                            label: Text(l.nearMe),
+                            selected: filter.lat != null,
+                            onSelected: _toggleNearMe,
+                          ),
+                          FilterChip(
+                            avatar: const Icon(LucideIcons.clock, size: 16),
+                            label: Text(l.openNow),
+                            selected: filter.openNow,
+                            onSelected: (v) =>
+                                _set(_filter.copyWith(openNow: v)),
+                          ),
+                          FilterChip(
+                            avatar: const Icon(LucideIcons.users, size: 16),
+                            label: Text(l.womenOnly),
+                            selected: filter.womenOnly,
+                            onSelected: (v) =>
+                                _set(_filter.copyWith(womenOnly: v)),
                           ),
                         ],
                       ),
@@ -149,7 +158,7 @@ class _ExploreState extends ConsumerState<ExploreScreen> {
               child: results.when(
                 skipLoadingOnRefresh: false,
                 skipLoadingOnReload: false,
-                loading: () => const StateView.loading(),
+                loading: () => const SkeletonList(),
                 error: (error, _) => StateView.error(
                   error,
                   onRetry: () => ref.invalidate(searchResultsProvider),
@@ -177,7 +186,7 @@ class _ExploreState extends ConsumerState<ExploreScreen> {
           Expanded(
             child: StateView.empty(
               message: nearby ? l.noGymsNearby : l.noGymsMatch,
-              icon: Icons.search_off,
+              icon: LucideIcons.searchX,
             ),
           ),
           Padding(
@@ -199,9 +208,9 @@ class _ExploreState extends ConsumerState<ExploreScreen> {
       );
     }
     return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(8, 0, 8, 80),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 96),
       itemCount: gyms.length,
-      itemBuilder: (_, i) => GymTile(gyms[i]),
+      itemBuilder: (_, i) => GymTile(gyms[i], index: i),
     );
   }
 }

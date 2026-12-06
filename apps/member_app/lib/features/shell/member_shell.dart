@@ -17,23 +17,37 @@ class MemberShell extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     void go(int index) =>
         shell.goBranch(index, initialLocation: index == shell.currentIndex);
-    final checkIn = FloatingActionButton.large(
-      key: const Key('checkInButton'),
-      tooltip: l.tabCheckIn,
-      shape: const CircleBorder(),
-      backgroundColor: colors.primary,
-      foregroundColor: colors.onPrimary,
-      onPressed: () => go(_checkIn),
-      child: const Icon(Icons.qr_code_2, size: 44),
+    // A soft glow in the brand colour lifts the button off the bar.
+    final checkIn = DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: colors.primary.withValues(alpha: 0.4),
+            blurRadius: 22,
+            spreadRadius: 1,
+          ),
+        ],
+      ),
+      child: FloatingActionButton.large(
+        key: const Key('checkInButton'),
+        tooltip: l.tabCheckIn,
+        elevation: 0,
+        shape: const CircleBorder(),
+        backgroundColor: colors.primary,
+        foregroundColor: colors.onPrimary,
+        onPressed: () => go(_checkIn),
+        child: const Icon(LucideIcons.qrCode, size: 40),
+      ),
     );
     final rail = useSideRail(MediaQuery.sizeOf(context));
     final tabs = [
-      (const Icon(Icons.home_outlined), l.tabHome),
-      (const Icon(Icons.explore_outlined), l.tabExplore),
+      (const Icon(LucideIcons.house), l.tabHome),
+      (const Icon(LucideIcons.compass), l.tabExplore),
       // Sits under, or beside, the large button.
       (const SizedBox(height: 24, width: 24), l.tabCheckIn),
-      (const Icon(Icons.map_outlined), l.tabTrips),
-      (const Icon(Icons.person_outline), l.tabProfile),
+      (const Icon(LucideIcons.mapPin), l.tabTrips),
+      (const Icon(LucideIcons.user), l.tabProfile),
     ];
 
     return Scaffold(
@@ -51,8 +65,8 @@ class MemberShell extends StatelessWidget {
                     NavigationRailDestination(
                       icon: i == _checkIn
                           ? Icon(
-                              Icons.qr_code_2,
-                              size: 36,
+                              LucideIcons.qrCode,
+                              size: 32,
                               color: colors.primary,
                             )
                           : icon,

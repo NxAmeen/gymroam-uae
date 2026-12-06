@@ -115,8 +115,8 @@ class _PlansState extends ConsumerState<PlansScreen> {
                   : ListView(
                       padding: const EdgeInsets.all(16),
                       children: [
-                        for (final plan in plans)
-                          _card(l, plan, current: current),
+                        for (final (i, plan) in plans.indexed)
+                          _card(l, plan, current: current, index: i),
                       ],
                     ),
             ),
@@ -124,31 +124,71 @@ class _PlansState extends ConsumerState<PlansScreen> {
     );
   }
 
-  Widget _card(AppLocalizations l, Plan plan, {Subscription? current}) {
-    final text = Theme.of(context).textTheme;
+  Widget _card(
+    AppLocalizations l,
+    Plan plan, {
+    Subscription? current,
+    int index = 0,
+  }) {
+    final theme = Theme.of(context);
+    final text = theme.textTheme;
     final held = current?.planId == plan.id;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 6,
-          children: [
-            Text(planName(l, plan), style: text.titleLarge),
-            Text(
-              formatAed(plan.priceFils, l.localeName),
-              style: text.headlineSmall,
-            ),
-            Text(l.planSummary('${plan.visits}', '${plan.durationDays}')),
-            Text(plan.autoRenew ? l.renewsAutomatically : l.noAutoRenew),
-            FilledButton(
-              key: Key('buy_${plan.code}'),
-              onPressed: held || _busy
-                  ? null
-                  : () => _buy(plan, upgrade: current != null),
-              child: Text(held ? l.currentPlan : l.choosePlan),
-            ),
-          ],
+    Widget line(IconData icon, String label) => Row(
+      spacing: 10,
+      children: [
+        Icon(icon, size: 18, color: theme.colorScheme.primary),
+        Expanded(child: Text(label, style: text.bodyLarge)),
+      ],
+    );
+    return Reveal(
+      index: index,
+      child: Card(
+        // The plan the member holds is outlined in the brand colour.
+        shape: held
+            ? RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(Radii.md),
+                side: BorderSide(color: theme.colorScheme.primary, width: 2),
+              )
+            : null,
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 10,
+            children: [
+              Row(
+                spacing: 12,
+                children: [
+                  const IconBadge(LucideIcons.ticket),
+                  Expanded(child: Text(planName(l, plan), style: text.titleLarge)),
+                ],
+              ),
+              Text(
+                formatAed(plan.priceFils, l.localeName),
+                style: text.headlineMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const Divider(height: 20),
+              line(
+                LucideIcons.dumbbell,
+                l.planSummary('${plan.visits}', '${plan.durationDays}'),
+              ),
+              line(
+                plan.autoRenew ? LucideIcons.refreshCw : LucideIcons.calendar,
+                plan.autoRenew ? l.renewsAutomatically : l.noAutoRenew,
+              ),
+              const SizedBox(height: 4),
+              FilledButton(
+                key: Key('buy_${plan.code}'),
+                onPressed: held || _busy
+                    ? null
+                    : () => _buy(plan, upgrade: current != null),
+                child: Text(held ? l.currentPlan : l.choosePlan),
+              ),
+            ],
+          ),
         ),
       ),
     );

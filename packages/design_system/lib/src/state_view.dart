@@ -1,8 +1,11 @@
 import 'package:core/core.dart';
 import 'package:localization/localization.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'app_theme.dart';
 import 'failure_text.dart';
+import 'widgets.dart';
 
 /// The loading, empty, error and offline states shared by every screen.
 class StateView extends StatelessWidget {
@@ -11,7 +14,7 @@ class StateView extends StatelessWidget {
   const StateView.loading() : this._();
 
   const StateView.empty({required String message, IconData? icon})
-    : this._(icon: icon ?? Icons.inbox_outlined, body: message);
+    : this._(icon: icon ?? LucideIcons.inbox, body: message);
 
   /// An error with a network cause is shown as the offline state.
   static Widget error(Object error, {required VoidCallback onRetry}) => Builder(
@@ -19,7 +22,7 @@ class StateView extends StatelessWidget {
       final l = AppLocalizations.of(context);
       final offline = error is AppFailure && error.kind == FailureKind.network;
       return StateView._(
-        icon: offline ? Icons.wifi_off : Icons.error_outline,
+        icon: offline ? LucideIcons.wifiOff : LucideIcons.triangleAlert,
         title: offline ? l.offlineTitle : l.errorTitle,
         body: offline ? l.offlineBody : failureText(l, error),
         onRetry: onRetry,
@@ -40,20 +43,41 @@ class StateView extends StatelessWidget {
         child: CircularProgressIndicator(semanticsLabel: l.loading),
       );
     }
-    final text = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final text = theme.textTheme;
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 12,
-          children: [
-            Icon(icon, size: 56),
-            if (title != null) Text(title!, style: text.headlineSmall),
-            Text(body!, style: text.bodyLarge, textAlign: TextAlign.center),
-            if (onRetry != null)
-              FilledButton(onPressed: onRetry, child: Text(l.retry)),
-          ],
+        padding: const EdgeInsets.all(Gap.lg),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Reveal(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: Gap.md,
+              children: [
+                IconBadge(icon!, size: 88),
+                if (title != null)
+                  Text(
+                    title!,
+                    style: text.headlineSmall,
+                    textAlign: TextAlign.center,
+                  ),
+                Text(
+                  body!,
+                  style: text.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                if (onRetry != null)
+                  FilledButton.icon(
+                    onPressed: onRetry,
+                    icon: const Icon(LucideIcons.refreshCw, size: 18),
+                    label: Text(l.retry),
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );

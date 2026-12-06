@@ -44,7 +44,7 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
     await tester.pumpWidget(host(const StateView.empty(message: 'none')));
-    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('none'), findsOneWidget);
 
     var retried = false;
@@ -56,13 +56,13 @@ void main() {
         ),
       ),
     );
-    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('You are offline'), findsOneWidget);
     await tester.tap(find.text('Try again'));
     expect(retried, isTrue);
 
     await tester.pumpWidget(host(StateView.error(Exception(), onRetry: () {})));
-    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('Something went wrong'), findsOneWidget);
   });
 }

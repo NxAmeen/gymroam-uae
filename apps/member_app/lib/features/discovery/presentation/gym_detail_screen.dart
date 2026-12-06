@@ -41,7 +41,9 @@ class GymDetailScreen extends ConsumerWidget {
 
   Widget _body(BuildContext context, WidgetRef ref, GymDetail detail) {
     final l = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final text = theme.textTheme;
+    final scheme = theme.colorScheme;
     final gym = detail.gym;
     // 5 January 2026 was a Monday.
     String day(int? weekday) => weekday == null
@@ -64,72 +66,252 @@ class GymDetailScreen extends ConsumerWidget {
       if (r.kind != 'capacity') day(r.weekday),
       if (r.starts != null && r.ends != null) span(r.starts!, r.ends!),
     ].join(' · ');
+    final today = DateTime.now().weekday;
+    final open = gym.openNow;
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
       children: [
-        if (detail.photoUrls.isNotEmpty)
-          SizedBox(
-            height: 200,
-            child: PageView(
+        Reveal(
+          child: detail.photoUrls.isNotEmpty
+              ? ClipRRect(
+                  borderRadius: BorderRadius.circular(Radii.lg),
+                  child: SizedBox(
+                    height: 220,
+                    child: PageView(
+                      children: [
+                        for (final url in detail.photoUrls)
+                          Image.network(
+                            url,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, _, _) => const Center(
+                              child: Icon(LucideIcons.imageOff),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                )
+              : GymCover(
+                  tier: gym.tier,
+                  height: 190,
+                  alignment: AlignmentDirectional.bottomStart,
+                  borderRadius: BorderRadius.circular(Radii.lg),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        gymName(l, gym),
+                        style: text.headlineSmall?.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${gym.area}, ${emirateName(l, gym.emirate)}',
+                        style: text.bodyLarge?.copyWith(
+                          color: Colors.white.withValues(alpha: 0.85),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+        ),
+        if (detail.photoUrls.isNotEmpty) ...[
+          const SizedBox(height: Gap.md),
+          Text(gymName(l, gym), style: text.headlineSmall),
+          Text(
+            '${gym.area}, ${emirateName(l, gym.emirate)}',
+            style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ],
+        const SizedBox(height: Gap.md),
+        Reveal(
+          index: 1,
+          child: Row(
+            spacing: 10,
+            children: [
+              Expanded(
+                child: _Fact(
+                  icon: LucideIcons.clock,
+                  value: open ? l.open : l.closed,
+                  colour: open
+                      ? AppColors.open(theme.brightness)
+                      : AppColors.closed(theme.brightness),
+                ),
+              ),
+              Expanded(
+                child: _Fact(
+                  icon: LucideIcons.ticket,
+                  value: gym.visitCost == 1 ? l.oneVisit : l.twoVisits,
+                  colour: scheme.primary,
+                ),
+              ),
+              Expanded(
+                child: _Fact(
+                  icon: gym.tier == GymTier.premium
+                      ? LucideIcons.crown
+                      : LucideIcons.dumbbell,
+                  value: tierName(l, gym.tier),
+                  colour: gym.tier == GymTier.premium
+                      ? AppColors.gold(theme.brightness)
+                      : scheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: Gap.md),
+        Reveal(
+          index: 2,
+          child: FilledButton.icon(
+            icon: const Icon(LucideIcons.navigation, size: 20),
+            label: Text(l.directions),
+            onPressed: () => ref.read(openLinkProvider)(
+              directionsUri(gym, defaultTargetPlatform),
+            ),
+          ),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            icon: const Icon(LucideIcons.flag, size: 18),
+            label: Text(l.reportRefused),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => TicketForm(gymId: gym.id),
+              ),
+            ),
+          ),
+        ),
+        if (gym.amenities.isNotEmpty) ...[
+          const SizedBox(height: Gap.sm),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final code in gym.amenities)
+                Chip(
+                  avatar: Icon(amenityIcon(code), size: 18),
+                  label: Text(amenityName(l, code)),
+                ),
+            ],
+          ),
+        ],
+        SectionTitle(l.hours),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Column(
               children: [
-                for (final url in detail.photoUrls)
-                  Image.network(
-                    url,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) =>
-                        const Icon(Icons.broken_image_outlined),
+                for (final h in detail.hours)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            day(h.weekday),
+                            style: text.bodyLarge?.copyWith(
+                              fontWeight: h.weekday == today
+                                  ? FontWeight.w800
+                                  : FontWeight.w500,
+                              color: h.weekday == today ? scheme.primary : null,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          span(h.opens, h.closes),
+                          style: text.bodyLarge?.copyWith(
+                            fontWeight: h.weekday == today
+                                ? FontWeight.w800
+                                : FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
               ],
             ),
           ),
-        Text(gymName(l, gym), style: text.headlineSmall),
-        Text('${gym.area}, ${emirateName(l, gym.emirate)}'),
-        Text(
-          [
-            gym.openNow ? l.open : l.closed,
-            tierName(l, gym.tier),
-            gym.visitCost == 1 ? l.oneVisit : l.twoVisits,
-          ].join(' · '),
-          style: text.titleMedium,
         ),
-        const SizedBox(height: 12),
-        FilledButton.icon(
-          icon: const Icon(Icons.directions),
-          label: Text(l.directions),
-          onPressed: () => ref.read(openLinkProvider)(
-            directionsUri(gym, defaultTargetPlatform),
-          ),
-        ),
-        TextButton.icon(
-          icon: const Icon(Icons.report_outlined),
-          label: Text(l.reportRefused),
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => TicketForm(gymId: gym.id)),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final code in gym.amenities)
-              Chip(label: Text(amenityName(l, code))),
-          ],
-        ),
-        const SizedBox(height: 16),
-        Text(l.hours, style: text.titleMedium),
-        for (final h in detail.hours)
-          Text('${day(h.weekday)}: ${span(h.opens, h.closes)}'),
         if (gym.womenOnly || detail.rules.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Text(l.rules, style: text.titleMedium),
-          if (gym.womenOnly) Text(l.ruleWomenGym),
-          for (final r in detail.rules) Text(rule(r)),
+          SectionTitle(l.rules),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 12,
+                children: [
+                  if (gym.womenOnly)
+                    _Rule(LucideIcons.users, l.ruleWomenGym),
+                  for (final r in detail.rules)
+                    _Rule(LucideIcons.shieldCheck, rule(r)),
+                ],
+              ),
+            ),
+          ),
         ],
       ],
     );
   }
+}
+
+/// One short fact about the gym: an icon and a word or two.
+class _Fact extends StatelessWidget {
+  const _Fact({required this.icon, required this.value, required this.colour});
+
+  final IconData icon;
+  final String value;
+  final Color colour;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+        child: Column(
+          spacing: 8,
+          children: [
+            IconBadge(icon, size: 40, colour: colour),
+            Text(
+              value,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Rule extends StatelessWidget {
+  const _Rule(this.icon, this.text);
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: 12,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 2),
+        child: Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+      ),
+      Expanded(
+        child: Text(text, style: Theme.of(context).textTheme.bodyLarge),
+      ),
+    ],
+  );
 }
 
 class _FavouriteButton extends ConsumerWidget {
@@ -144,7 +326,9 @@ class _FavouriteButton extends ConsumerWidget {
     return IconButton(
       key: const Key('favourite'),
       tooltip: saved == true ? l.removeGym : l.saveGym,
-      icon: Icon(saved == true ? Icons.favorite : Icons.favorite_border),
+      icon: saved == true
+          ? Icon(Icons.favorite, color: Theme.of(context).colorScheme.primary)
+          : const Icon(LucideIcons.heart),
       onPressed: saved == null
           ? null
           : () async {

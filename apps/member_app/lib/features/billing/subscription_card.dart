@@ -36,7 +36,7 @@ class PlanGate extends ConsumerWidget {
           Expanded(
             child: StateView.empty(
               message: l.noPlan,
-              icon: Icons.card_membership,
+              icon: LucideIcons.ticket,
             ),
           ),
           Padding(
@@ -68,22 +68,73 @@ class SubscriptionSummary extends StatelessWidget {
     final renews =
         (plan?.autoRenew ?? false) && !subscription.cancelAtPeriodEnd;
     final end = dateText(context, subscription.endsAt);
-    return Card(
-      child: Padding(
+    final total = plan?.visits;
+    final ring = total != null && total > 0
+        ? subscription.visitsLeft / total
+        : null;
+    final soft = Colors.white.withValues(alpha: 0.82);
+    // The card is dark in both themes, so its text is always light.
+    return Reveal(
+      child: Container(
         padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 4,
-          children: [
-            if (plan != null) Text(planName(l, plan!)),
-            Text(
-              l.visitsLeft('${subscription.visitsLeft}'),
-              style: text.headlineSmall,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(Radii.lg),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.navyRaised, Color(0xFF0E2A47)],
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.lime.withValues(alpha: 0.12),
+              blurRadius: 28,
+              offset: const Offset(0, 10),
             ),
-            Text(renews ? l.renewsOn(end) : l.endsOn(end)),
-            if (subscription.status == SubscriptionStatus.frozen &&
-                subscription.frozenTo != null)
-              Text(l.frozenUntil(dateText(context, subscription.frozenTo!))),
+          ],
+        ),
+        child: Row(
+          spacing: 20,
+          children: [
+            if (ring != null)
+              ProgressRing(
+                value: ring,
+                size: 104,
+                fill: AppColors.lime,
+                track: Colors.white.withValues(alpha: 0.16),
+                child: Text(
+                  '${subscription.visitsLeft}',
+                  style: text.headlineSmall?.copyWith(color: Colors.white),
+                ),
+              ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 6,
+                children: [
+                  if (plan != null)
+                    Pill(
+                      planName(l, plan!),
+                      icon: LucideIcons.badgeCheck,
+                      onCover: true,
+                    ),
+                  Text(
+                    l.visitsLeft('${subscription.visitsLeft}'),
+                    style: text.titleLarge?.copyWith(color: Colors.white),
+                  ),
+                  Text(
+                    renews ? l.renewsOn(end) : l.endsOn(end),
+                    style: text.bodyMedium?.copyWith(color: soft),
+                  ),
+                  if (subscription.status == SubscriptionStatus.frozen &&
+                      subscription.frozenTo != null)
+                    Pill(
+                      l.frozenUntil(dateText(context, subscription.frozenTo!)),
+                      icon: LucideIcons.snowflake,
+                      onCover: true,
+                    ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

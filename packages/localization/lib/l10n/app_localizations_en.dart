@@ -929,4 +929,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapAttribution => '© OpenStreetMap contributors';
+
+  @override
+  String get findGym => 'Find a gym';
+
+  @override
+  String get orContinueWith => 'or continue with';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get signInSubtitle => 'Train at gyms across the UAE with one pass.';
 }

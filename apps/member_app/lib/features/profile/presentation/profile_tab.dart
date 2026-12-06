@@ -15,87 +15,136 @@ class ProfileTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
     final themes = {
       ThemeMode.system: l.themeSystem,
       ThemeMode.light: l.themeLight,
       ThemeMode.dark: l.themeDark,
     };
+
+    Widget row(
+      IconData icon,
+      String title,
+      VoidCallback onTap, {
+      Color? colour,
+    }) => ListTile(
+      minVerticalPadding: 10,
+      leading: IconBadge(icon, size: 40, colour: colour),
+      title: Text(title),
+      trailing: Icon(
+        LucideIcons.chevronRight,
+        size: 20,
+        color: scheme.onSurfaceVariant,
+      ),
+      onTap: onTap,
+    );
+
+    Widget group(int index, List<Widget> rows) => Reveal(
+      index: index,
+      child: Card(
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Column(
+          children: [
+            for (final (i, r) in rows.indexed) ...[
+              if (i > 0) const Divider(indent: 72),
+              r,
+            ],
+          ],
+        ),
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(title: Text(l.tabProfile)),
       body: ResponsiveBody(
         child: ListView(
-          padding: const EdgeInsets.only(bottom: 80),
+          padding: const EdgeInsets.only(top: 4, bottom: 96),
           children: [
-            ListTile(
-              leading: const Icon(Icons.badge_outlined),
-              title: Text(l.profileSetupTitle),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const ProfileSetupScreen(),
+            group(0, [
+              row(
+                LucideIcons.idCard,
+                l.profileSetupTitle,
+                () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ProfileSetupScreen(),
+                  ),
                 ),
               ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.card_membership),
-              title: Text(l.mySubscription),
-              onTap: () => context.push('/subscription'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.receipt_long),
-              title: Text(l.invoices),
-              onTap: () => context.push('/invoices'),
-            ),
-            ListTile(
-              title: Text(l.language),
-              subtitle: SegmentedButton<String>(
-                // Each language is named in its own script.
-                segments: const [
-                  ButtonSegment(value: 'en', label: Text('English')),
-                  ButtonSegment(value: 'ar', label: Text('العربية')),
-                ],
-                selected: {Localizations.localeOf(context).languageCode},
-                onSelectionChanged: (set) =>
-                    ref.read(localeProvider.notifier).set(Locale(set.first)),
+              row(
+                LucideIcons.ticket,
+                l.mySubscription,
+                () => context.push('/subscription'),
               ),
-            ),
-            ListTile(
-              title: Text(l.theme),
-              // Below the label: beside it, large text leaves no room.
-              subtitle: DropdownButton<ThemeMode>(
-                isExpanded: true,
-                value: ref.watch(themeModeProvider),
-                items: [
-                  for (final entry in themes.entries)
-                    DropdownMenuItem(
-                      value: entry.key,
-                      child: Text(entry.value),
-                    ),
-                ],
-                onChanged: (mode) =>
-                    ref.read(themeModeProvider.notifier).set(mode!),
+              row(
+                LucideIcons.receipt,
+                l.invoices,
+                () => context.push('/invoices'),
               ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.support_agent),
-              title: Text(l.support),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const SupportScreen()),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.delete_forever_outlined),
-              title: Text(l.deleteAccount),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const DeleteAccountScreen(),
+            ]),
+            group(1, [
+              ListTile(
+                leading: const IconBadge(LucideIcons.languages, size: 40),
+                title: Text(l.language),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: SegmentedButton<String>(
+                    // Each language is named in its own script.
+                    segments: const [
+                      ButtonSegment(value: 'en', label: Text('English')),
+                      ButtonSegment(value: 'ar', label: Text('العربية')),
+                    ],
+                    selected: {Localizations.localeOf(context).languageCode},
+                    onSelectionChanged: (set) => ref
+                        .read(localeProvider.notifier)
+                        .set(Locale(set.first)),
+                  ),
                 ),
               ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.logout),
-              title: Text(l.signOut),
-              onTap: () => ref.read(authRepositoryProvider).signOut(),
-            ),
+              ListTile(
+                leading: const IconBadge(LucideIcons.sunMoon, size: 40),
+                title: Text(l.theme),
+                // Below the label: beside it, large text leaves no room.
+                subtitle: DropdownButton<ThemeMode>(
+                  isExpanded: true,
+                  value: ref.watch(themeModeProvider),
+                  items: [
+                    for (final entry in themes.entries)
+                      DropdownMenuItem(
+                        value: entry.key,
+                        child: Text(entry.value),
+                      ),
+                  ],
+                  onChanged: (mode) =>
+                      ref.read(themeModeProvider.notifier).set(mode!),
+                ),
+              ),
+            ]),
+            group(2, [
+              row(
+                LucideIcons.lifeBuoy,
+                l.support,
+                () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const SupportScreen(),
+                  ),
+                ),
+              ),
+              row(
+                LucideIcons.trash2,
+                l.deleteAccount,
+                () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const DeleteAccountScreen(),
+                  ),
+                ),
+                colour: scheme.error,
+              ),
+              row(
+                LucideIcons.logOut,
+                l.signOut,
+                () => ref.read(authRepositoryProvider).signOut(),
+              ),
+            ]),
           ],
         ),
       ),

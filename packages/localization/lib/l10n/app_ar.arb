@@ -295,5 +295,9 @@
   "lockedFields": "تواصل مع الدعم لتغيير تاريخ الميلاد أو الجنس.",
   "correctIdentity": "تصحيح الجنس وتاريخ الميلاد",
   "genderCode": "الجنس (female أو male)",
-  "mapAttribution": "© مساهمو OpenStreetMap"
+  "mapAttribution": "© مساهمو OpenStreetMap",
+  "findGym": "ابحث عن نادٍ",
+  "orContinueWith": "أو تابع باستخدام",
+  "welcomeBack": "أهلاً بعودتك",
+  "signInSubtitle": "تمرّن في نوادٍ في أنحاء الإمارات ببطاقة واحدة."
 }
