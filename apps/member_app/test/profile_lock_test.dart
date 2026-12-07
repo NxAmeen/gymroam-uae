@@ -28,4 +28,23 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('Save scrolls clear of the raised check-in button', (
+    tester,
+  ) async {
+    final container = await start(tester, FakeAuth(user), FakeProfiles());
+    container.read(routerProvider).go('/profile');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Your details'));
+    await tester.pumpAndSettle();
+    final form = find.byType(SingleChildScrollView).last;
+    await tester.drag(form, const Offset(0, -2000));
+    await tester.pumpAndSettle();
+    // The button rises half its height (48) above the bottom bar.
+    expect(
+      tester.getRect(form).bottom -
+          tester.getRect(find.byKey(const Key('saveProfile'))).bottom,
+      greaterThanOrEqualTo(64),
+    );
+  });
 }

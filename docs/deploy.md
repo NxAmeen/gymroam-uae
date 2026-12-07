@@ -44,6 +44,17 @@ Leave `ALLOW_MOCK_PAYMENTS` unset. With `PAYMENT_PROVIDER=mock` and mock payment
 | Renewals and expiry | hourly | POST `manage_subscription`, body `{"action":"run_renewals"}`, headers `x-cron-secret` and `Authorization: Bearer <publishable key>` |
 | Payout drafts | monthly, after the 1st (Dubai) | POST `run_payouts`, header `x-cron-secret` |
 
+Push messages need no external scheduler: `db push` creates a `send-push` job (pg_cron) that runs every minute.
+It does nothing until these two vault entries exist, so add them once per project in the SQL editor:
+
+```sql
+select vault.create_secret('https://<ref>.supabase.co', 'project_url');
+select vault.create_secret('<the same value as CRON_SECRET>', 'cron_secret');
+```
+
+Push also needs the `FCM_SERVICE_ACCOUNT_JSON` function secret. A message that cannot be sent is dropped after
+an hour. To stop sending: `select cron.unschedule('send-push');`
+
 ## 5. First administrator
 
 Sign up in the portal, then in the SQL editor:

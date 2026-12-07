@@ -4,6 +4,20 @@ import { buyer, checkout, pay, row } from './billing_helpers';
 import { freshDb } from './db';
 
 describe('push queue', () => {
+  it('gives up on a message that is more than an hour old', async () => {
+    const db = await freshDb();
+    const user = await buyer(db);
+    await db.query(`insert into devices (user_id, device_hash, push_token) values ($1, $2, 't')`, [user, 'c'.repeat(64)]);
+    await db.query(
+      `insert into notifications (user_id, channel, template, created_at)
+       values ($1, 'push', 'old', now() - interval '61 minutes'), ($1, 'push', 'recent', now() - interval '59 minutes')`,
+      [user],
+    );
+
+    const queue = (await db.query<any>(`select template from push_queue(100)`)).rows;
+    expect(queue.map((n) => n.template)).toEqual(['recent']);
+  });
+
   it('sends only to members with a registered phone, once', async () => {
     const db = await freshDb();
     const gym = (await row(db, `select id from gyms where name_en='Falcon Fitness Dubai'`)).id;

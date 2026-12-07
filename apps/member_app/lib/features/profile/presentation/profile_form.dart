@@ -108,7 +108,8 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
     return Form(
       key: _form,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
+        // Room at the end so Save clears the raised check-in button.
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 72),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 16,
