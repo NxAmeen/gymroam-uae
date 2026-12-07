@@ -19,5 +19,13 @@ void main() {
       isNull,
     );
     expect(find.textContaining('Contact support'), findsOneWidget);
+    // A birth date is meaningless without its year.
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('dob')),
+        matching: find.textContaining(RegExp(r'\b(19|20)\d\d\b')),
+      ),
+      findsOneWidget,
+    );
   });
 }

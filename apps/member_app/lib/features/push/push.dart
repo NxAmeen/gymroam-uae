@@ -10,19 +10,49 @@ import '../checkin/providers.dart';
 /// app runs without a Firebase project.
 const firebaseEnabled = bool.fromEnvironment('FIREBASE_ENABLED');
 
-/// Gets this phone's token and gives it to the server. Runs once a member is
-/// signed in; a refusal or failure only means no push, never a blocked app.
+final firebaseEnabledProvider = Provider<bool>((ref) => firebaseEnabled);
+
+/// Registers this phone and returns the way to stop listening for new tokens.
+typedef PushRegistrar =
+    Future<Future<void> Function()> Function(
+      CheckinRepository repository,
+      Future<String> deviceId, {
+      required String platform,
+    });
+
+final pushRegistrarProvider = Provider<PushRegistrar>((ref) => registerForPush);
+
+/// Changes each time the server issues a first pass to this phone.
+final phoneBoundProvider = NotifierProvider<PhoneBound, int>(PhoneBound.new);
+
+class PhoneBound extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bound() => state++;
+}
+
+/// Gets this phone's token and gives it to the server. Runs when a member signs
+/// in, and again after a QR pass: the server only takes a token from the
+/// member's bound phone, and the first pass is what binds it.
+/// A refusal or failure only means no push, never a blocked app.
 final pushSetupProvider = FutureProvider<void>((ref) async {
+  ref.watch(phoneBoundProvider);
   final user = await ref.watch(userProvider.future);
-  if (user == null || !firebaseEnabled) return;
-  await registerForPush(
+  if (user == null || !ref.read(firebaseEnabledProvider)) return;
+  final stop = await ref.read(pushRegistrarProvider)(
     ref.read(checkinRepositoryProvider),
     ref.read(deviceIdProvider.future),
     platform: ref.read(platformNameProvider),
   );
+  if (ref.mounted) {
+    ref.onDispose(stop);
+  } else {
+    await stop();
+  }
 });
 
-Future<void> registerForPush(
+Future<Future<void> Function()> registerForPush(
   CheckinRepository repository,
   Future<String> deviceId, {
   required String platform,
@@ -39,7 +69,9 @@ Future<void> registerForPush(
   }
   final messaging = FirebaseMessaging.instance;
   final settings = await messaging.requestPermission();
-  if (settings.authorizationStatus == AuthorizationStatus.denied) return;
+  if (settings.authorizationStatus == AuthorizationStatus.denied) {
+    return () async {};
+  }
   final id = await deviceId;
   Future<void> send(String token) =>
       repository.registerPushToken(deviceId: id, token: token);
@@ -49,5 +81,6 @@ Future<void> registerForPush(
   final token = await messaging.getToken();
   if (token != null) await send(token);
   // ignore: deprecated_member_use
-  messaging.onTokenRefresh.listen(send);
+  final refreshes = messaging.onTokenRefresh.listen(send);
+  return refreshes.cancel;
 }

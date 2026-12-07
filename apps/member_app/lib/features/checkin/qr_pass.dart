@@ -12,6 +12,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../billing/providers.dart';
 import '../discovery/domain/location_service.dart';
 import '../discovery/presentation/providers.dart';
+import '../push/push.dart';
 import 'providers.dart';
 
 /// Codes live 30 seconds on the server; replace them a little earlier.
@@ -85,6 +86,7 @@ class _QrPassViewState extends ConsumerState<QrPassView> {
             lng: here?.lng,
           );
       if (mounted) {
+        if (_pass == null) ref.read(phoneBoundProvider.notifier).bound();
         setState(() {
           _pass = pass;
           _error = null;

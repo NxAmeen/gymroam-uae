@@ -157,7 +157,7 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                     state.value == null
                         ? l.selectDate
                         : MaterialLocalizations.of(context)
-                              .formatMediumDate(state.value!),
+                              .formatShortDate(state.value!),
                   ),
                 ),
               ),
