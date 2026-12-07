@@ -941,4 +941,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInSubtitle => 'Train at gyms across the UAE with one pass.';
+
+  @override
+  String get planInactive => 'Inactive';
+
+  @override
+  String userRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'member': 'Member',
+      'gym_staff': 'Gym staff',
+      'gym_manager': 'Gym manager',
+      'company_admin': 'Company admin',
+      'platform_admin': 'Platform admin',
+      'other': '$role',
+    });
+    return '$_temp0';
+  }
 }

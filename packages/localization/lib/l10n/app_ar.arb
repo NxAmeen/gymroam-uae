@@ -299,5 +299,7 @@
   "findGym": "ابحث عن نادٍ",
   "orContinueWith": "أو تابع باستخدام",
   "welcomeBack": "أهلاً بعودتك",
-  "signInSubtitle": "تمرّن في نوادٍ في أنحاء الإمارات ببطاقة واحدة."
+  "signInSubtitle": "تمرّن في نوادٍ في أنحاء الإمارات ببطاقة واحدة.",
+  "planInactive": "غير نشطة",
+  "userRole": "{role, select, member{عضو} gym_staff{موظف النادي} gym_manager{مدير النادي} company_admin{مسؤول الشركة} platform_admin{مسؤول المنصة} other{{role}}}"
 }

@@ -935,4 +935,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signInSubtitle => 'تمرّن في نوادٍ في أنحاء الإمارات ببطاقة واحدة.';
+
+  @override
+  String get planInactive => 'غير نشطة';
+
+  @override
+  String userRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'member': 'عضو',
+      'gym_staff': 'موظف النادي',
+      'gym_manager': 'مدير النادي',
+      'company_admin': 'مسؤول الشركة',
+      'platform_admin': 'مسؤول المنصة',
+      'other': '$role',
+    });
+    return '$_temp0';
+  }
 }

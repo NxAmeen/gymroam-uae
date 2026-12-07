@@ -1897,6 +1897,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Train at gyms across the UAE with one pass.'**
   String get signInSubtitle;
+
+  /// No description provided for @planInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get planInactive;
+
+  /// No description provided for @userRole.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, member{Member} gym_staff{Gym staff} gym_manager{Gym manager} company_admin{Company admin} platform_admin{Platform admin} other{{role}}}'**
+  String userRole(String role);
 }
 
 class _AppLocalizationsDelegate

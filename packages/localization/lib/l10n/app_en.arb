@@ -358,5 +358,14 @@
   "findGym": "Find a gym",
   "orContinueWith": "or continue with",
   "welcomeBack": "Welcome back",
-  "signInSubtitle": "Train at gyms across the UAE with one pass."
+  "signInSubtitle": "Train at gyms across the UAE with one pass.",
+  "planInactive": "Inactive",
+  "userRole": "{role, select, member{Member} gym_staff{Gym staff} gym_manager{Gym manager} company_admin{Company admin} platform_admin{Platform admin} other{{role}}}",
+  "@userRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -82,7 +82,7 @@ class _AdminState extends ConsumerState<AdminScreen> {
             title: (m) => '${m['full_name'] ?? m['phone'] ?? m['user_id']}',
             subtitle: (m) => [
               m['phone'],
-              m['role'],
+              if (m['role'] != null) l.userRole('${m['role']}'),
               m['plan'],
               m['status'],
               m['visits_left'],
@@ -179,9 +179,11 @@ class _AdminState extends ConsumerState<AdminScreen> {
       title: (p) => localName(l, p),
       subtitle: (p) => [
         if (p['price_fils'] != null) money(l, p['price_fils']),
-        p['visits'],
-        p['duration_days'],
-        p['active'] == true ? l.activate : l.deactivate,
+        // Contract plans have no fixed number of visits.
+        p['visits'] == null
+            ? l.daysCount('${p['duration_days']}')
+            : l.planSummary('${p['visits']}', '${p['duration_days']}'),
+        p['active'] == true ? l.statusActive : l.planInactive,
       ].nonNulls.join(' · '),
       actions: (p) => [
         // Contract plans have no list price to edit.
